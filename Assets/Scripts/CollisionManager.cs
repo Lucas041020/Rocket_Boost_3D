@@ -29,10 +29,10 @@ public class CollisionManager : MonoBehaviour
                 Debug.Log("LaunchPad");
                 break;
             case "LandingPad":
-                ManageCollision(landingAudioClip);
+                ManageCollision(landingAudioClip, landingParticleSystem);
                 break;
             case "Explosion":
-                ManageCollision(explosionAudioClip);
+                ManageCollision(explosionAudioClip, explosionParticleSystem);
                 break;
             default:
                 break;
@@ -44,11 +44,12 @@ public class CollisionManager : MonoBehaviour
     /// 
     /// </summary>
     /// <param name="audioClip"></param>
-    private void ManageCollision(AudioClip audioClip)
+    private void ManageCollision(AudioClip audioClip, ParticleSystem particleSystem)
     {
         isControllable = false;
         audioSource.Stop();
         audioSource.PlayOneShot(audioClip);
-        GetComponent<PlayerMovement>().enabled = false;
+        particleSystem.Play();
+        GetComponent<PlayerMovement>().enabled = isControllable;
     }
 }
