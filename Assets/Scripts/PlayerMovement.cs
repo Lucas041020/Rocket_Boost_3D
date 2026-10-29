@@ -7,6 +7,8 @@ public class PlayerMovement : MonoBehaviour
     [Header("Input Actions")]
     [SerializeField] private InputAction thrust;
     [SerializeField] private InputAction rotation;
+    [SerializeField] private InputAction shoot;
+
 
     [Header("Particle System")]
     [SerializeField] private ParticleSystem thrustParticleSystem;
@@ -22,23 +24,32 @@ public class PlayerMovement : MonoBehaviour
     
     Rigidbody rb;
     AudioSource audioSource;
+    PlayerShooting playerShooting;
 
     private void OnEnable()
     {
         thrust.Enable();
         rotation.Enable();
+        shoot.Enable();
     }
 
     private void Start()
     {
         rb = GetComponent<Rigidbody>();
         audioSource = GetComponent<AudioSource>();
+        playerShooting = GetComponent<PlayerShooting>();
     }
 
     private void FixedUpdate()
     {
         ProcessThrust();
         ProcessRotation();
+        ProcessShooting();
+    }
+
+    private void ProcessShooting()
+    {
+        if (shoot.IsPressed())playerShooting.Shoot();
     }
 
     /// <summary>
