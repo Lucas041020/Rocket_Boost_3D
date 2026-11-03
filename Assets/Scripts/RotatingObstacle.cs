@@ -8,7 +8,7 @@ public class RotatingObstacle : MonoBehaviour
     
     void Start()
     {
-        transform.DOLocalRotate(rotation, duration, RotateMode.FastBeyond360)
+        transform.DOLocalRotate(rotation, duration, RotateMode.LocalAxisAdd)
             .SetEase(Ease.Linear)
             .SetLoops(-1,LoopType.Restart);
     }
