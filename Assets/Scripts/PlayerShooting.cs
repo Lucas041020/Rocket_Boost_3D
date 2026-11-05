@@ -9,8 +9,8 @@ public class PlayerShooting : MonoBehaviour
 
     [Header("Shooting Settings")]
     [SerializeField] private float bulletSpeed = 20f;
-    [SerializeField] private float bulletRate = 0.25f;
-    [SerializeField] private float bulletDamage = 1;
+    [SerializeField] private float shootRate = 0.25f;
+    [SerializeField] private float bulletDamage = 10;
 
     private Transform bulletSpawnPoint;
 
@@ -26,7 +26,7 @@ public class PlayerShooting : MonoBehaviour
 
     public bool CanShoot()
     {
-        return ((Time.time - lastShotTime >= bulletRate) && (infiniteAmmo || currentAmmo > 0));
+        return ((Time.time - lastShotTime >= shootRate) && (infiniteAmmo || currentAmmo > 0));
     }
 
     public void Shoot()
@@ -43,9 +43,12 @@ public class PlayerShooting : MonoBehaviour
 
             Rigidbody bulletRigidBody = bullet.GetComponent<Rigidbody>();
             bulletRigidBody.linearVelocity = bulletSpawnPoint.up * bulletSpeed;
-
-
         }
+    }
+
+    public void Reload()
+    {
+        currentAmmo += maxAmmo - currentAmmo;
     }
 
 }

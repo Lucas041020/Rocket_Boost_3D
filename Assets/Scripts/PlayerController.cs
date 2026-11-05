@@ -2,12 +2,13 @@ using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class PlayerMovement : MonoBehaviour
+public class PlayerController : MonoBehaviour
 {
     [Header("Input Actions")]
     [SerializeField] private InputAction thrust;
     [SerializeField] private InputAction rotation;
     [SerializeField] private InputAction shoot;
+    [SerializeField] private InputAction reload;
 
 
     [Header("Particle System")]
@@ -31,6 +32,7 @@ public class PlayerMovement : MonoBehaviour
         thrust.Enable();
         rotation.Enable();
         shoot.Enable();
+        reload.Enable();
     }
 
     private void Start()
@@ -45,11 +47,17 @@ public class PlayerMovement : MonoBehaviour
         ProcessThrust();
         ProcessRotation();
         ProcessShooting();
+        ProcessReloading();
     }
 
     private void ProcessShooting()
     {
         if (shoot.IsPressed())playerShooting.Shoot();
+    }
+
+    private void ProcessReloading()
+    {
+        if(reload.IsPressed())playerShooting.Reload();
     }
 
     /// <summary>
