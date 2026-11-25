@@ -1,0 +1,52 @@
+# TASKS.md — Rocket Boost: Escape Protocol
+
+Entrega: lunes 30/11/2026. Plan de producción propuesto el miércoles 25/11, por la tarde. Ajustar a horas disponibles. No marcar una funcionalidad como terminada únicamente porque exista código. GDD: `Docs/GAME_DESIGN.md`.
+
+## Estado inicial
+- [x] Auditoría estática de GitHub y auditoría local de solo lectura (24/11).
+- [x] GDD v1.0 acordado.
+- [x] Investigación de assets recibida (selección propuesta; integración y licencias existentes pendientes).
+- [ ] Incorporar documentación al repositorio y verificar el estado local actual.
+
+## Miércoles 25 — P0: recuperar la base jugable
+- [ ] Revisar cambios locales, referencias, paquetes y material antes de consolidar una base estable.
+- [ ] Restaurar `PlayerController` en `/Player` conservando bindings, fuerzas, partículas y audio; confirmar corrección de `CollisionManager` y ausencia de referencias perdidas del jugador.
+- [ ] Compilar y probar despegue, giro, disparo y recarga existentes en Play Mode; documentar fallos reales.
+- [ ] Conservar escena original y preparar una primera zona jugable; completar victoria por aterrizaje, daño, muerte y reinicio básico si hay tiempo.
+**Salida mínima:** nave controlable, sin errores bloqueantes de compilación ni referencias del controlador perdidas. Hacer commit de la base validada con autorización.
+
+## Jueves 26 — P0: vertical slice y sistemas principales
+- [ ] Completar vida, daño de proyectiles, filtrado de impactos, munición con reserva, combustible y muerte/reinicio.
+- [ ] Integrar un dron completo, una oleada de `EnemySpawner` y reinicio seguro del pool; daño por contacto controlado si basta.
+- [ ] Implementar power-ups y HUD (vida, combustible, cargador, reserva, sector, puntuación).
+- [ ] Implementar puntuación, récord, checkpoint persistente y máximo nivel; probar restauración sin premios duplicados.
+- [ ] Probar recorrido inicial de principio a fin y generar build temprana Windows si es viable.
+**Salida mínima:** primer nivel jugable con combate, recursos y victoria/derrota. No pasar a decorado complejo antes de cerrar la mecánica.
+
+## Viernes 27 — P0: progresión y niveles
+- [ ] Crear menú, navegación, pausa y créditos básicos; implementar selección de nivel y continuar según GDD.
+- [ ] Implementar escudo temporal, indicador y puertas por oleadas; comprobar spawns pendientes y reinicios.
+- [ ] Construir los niveles 2 y 3 reutilizando prefabs, obstáculos y sistemas; un checkpoint y meta por nivel, victoria final.
+- [ ] Validar la transición entre las tres escenas y persistencia básica en build.
+**Salida mínima:** tres niveles completables. Si hay retraso, acortar recorridos y reducir número de enemigos, no eliminar requisitos.
+
+## Sábado 28 — P0: audio, arte, cierre funcional
+- [ ] Crear los prefabs originales de power-up, baliza y puerta con primitivas; registrar autoría.
+- [ ] Integrar recursos esenciales, iconos y música/FX seleccionados; registrar licencias y archivos realmente usados en `Docs/ASSETS.md`.
+- [ ] AudioMixer Master/Music/SFX y sliders persistentes; UI de opciones y mezcla.
+- [ ] Iluminación y postprocesado por sector; revisar materiales y legibilidad. Completar audio secundario si hay margen.
+- [ ] Ajustar controles, dificultad, suministro de recursos; probar la build completa.
+**Salida mínima:** todos los requisitos funcionales del profesor. Congelar nuevas funcionalidades al terminar el día.
+
+## Domingo 29 — P0: entrega y evidencias
+- [ ] Probar build Windows fuera del Editor, desde menú hasta victoria; repetir muerte, continuar y cierre/reapertura para récord, máximo nivel, checkpoint y volumen.
+- [ ] Corregir solo errores relevantes; revisar licencias de assets de clase y permiso de distribución de fuentes.
+- [ ] Completar README, controles, autoría, requisitos y acceso del profesor al repositorio; publicar build en Itch.io.
+- [ ] Grabar gameplay y clips de funcionalidades; preparar Canva (historia, controles, tres niveles, power-ups, oleadas, escudo/puerta, guardado, pausa, mixer y créditos).
+**Salida mínima:** build descargable, README, enlaces y presentación listos.
+
+## Lunes 30 — Entrega
+- [ ] Comprobar enlaces GitHub, Itch.io y Canva, permisos de acceso y descarga en otro entorno si es posible. Entregar con margen.
+
+## Criterio de cierre de una tarea
+Implementación integrada, compilación verificada, prueba funcional pertinente, pasos manuales pendientes explícitos y cambios revisados por el usuario. Registrar fallos y no afirmar que una build o prueba funciona sin haberla ejecutado. Capturar clips cortos de cada funcionalidad conforme se completa.
