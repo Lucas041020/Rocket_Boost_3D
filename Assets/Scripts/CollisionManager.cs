@@ -50,6 +50,6 @@ public class CollisionManager : MonoBehaviour
         audioSource.Stop();
         audioSource.PlayOneShot(audioClip);
         particleSystem.Play();
-        GetComponent<PlayerMovement>().enabled = isControllable;
+        GetComponent<PlayerController>().enabled = isControllable;
     }
 }

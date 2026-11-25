@@ -481,19 +481,19 @@ MonoBehaviour:
   m_GameObject: {fileID: 235644847}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ab2aa867ddc028749910961cc73430fe, type: 3}
+  m_Script: {fileID: 11500000, guid: 886ca5ee0d5156043bd6824dc47d7f1a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
   thrust:
     m_Name: Thrust
     m_Type: 0
     m_ExpectedControlType: 
-    m_Id: 0147e55f-1d52-485d-882a-edb245f49f77
+    m_Id: c9a1a107-e603-4caa-ad7e-511dc10cf7db
     m_Processors: 
     m_Interactions: 
     m_SingletonActionBindings:
     - m_Name: 
-      m_Id: fbb75cea-711a-46dd-bfaf-ca203f63574f
+      m_Id: 9d010caf-e60e-4821-8ce4-2bb871f919aa
       m_Path: <Keyboard>/space
       m_Interactions: 
       m_Processors: 
@@ -501,7 +501,7 @@ MonoBehaviour:
       m_Action: Thrust
       m_Flags: 0
     - m_Name: 
-      m_Id: f9c7a914-a1fe-4e2e-a977-de8662f66d3d
+      m_Id: e41225a2-205a-434a-a2fa-9836dbf2887a
       m_Path: <Gamepad>/rightTrigger
       m_Interactions: 
       m_Processors: 
@@ -514,12 +514,12 @@ MonoBehaviour:
     m_Name: Rotation
     m_Type: 0
     m_ExpectedControlType: 
-    m_Id: c19ac12a-6a75-4bdb-96ef-92ae2b25a44a
+    m_Id: bef902e0-afe3-4ca3-bdf9-9fe1a7e6e34e
     m_Processors: 
     m_Interactions: 
     m_SingletonActionBindings:
-    - m_Name: KeyboardArrow
-      m_Id: 32df425d-409e-4701-8807-801bda30c07a
+    - m_Name: Keyboard
+      m_Id: 0502cfdb-c106-4f36-806a-d3e5b19aff37
       m_Path: 1DAxis
       m_Interactions: 
       m_Processors: 
@@ -527,55 +527,7 @@ MonoBehaviour:
       m_Action: Rotation
       m_Flags: 4
     - m_Name: negative
-      m_Id: 2299ea19-27c4-47e1-8d65-2b670e1ccbdb
-      m_Path: <Keyboard>/leftArrow
-      m_Interactions: 
-      m_Processors: 
-      m_Groups: 
-      m_Action: Rotation
-      m_Flags: 8
-    - m_Name: positive
-      m_Id: b61acd8d-8788-433f-8830-1a4e038ae0f0
-      m_Path: <Keyboard>/rightArrow
-      m_Interactions: 
-      m_Processors: 
-      m_Groups: 
-      m_Action: Rotation
-      m_Flags: 8
-    - m_Name: GamePad
-      m_Id: 0c57d2f6-8b13-447a-9d77-d6a6690dd8ab
-      m_Path: 1DAxis
-      m_Interactions: 
-      m_Processors: 
-      m_Groups: 
-      m_Action: Rotation
-      m_Flags: 4
-    - m_Name: negative
-      m_Id: be8da93d-3a5a-4d59-916a-e13ebb2b9325
-      m_Path: <Gamepad>/leftStick/left
-      m_Interactions: 
-      m_Processors: 
-      m_Groups: 
-      m_Action: Rotation
-      m_Flags: 8
-    - m_Name: positive
-      m_Id: 9cba6c09-7beb-4bf3-80d7-473bd0ff9310
-      m_Path: <Gamepad>/leftStick/right
-      m_Interactions: 
-      m_Processors: 
-      m_Groups: 
-      m_Action: Rotation
-      m_Flags: 8
-    - m_Name: KeyBoardWASD
-      m_Id: 954a4825-172a-4e27-b781-fea7571f9703
-      m_Path: 1DAxis
-      m_Interactions: 
-      m_Processors: 
-      m_Groups: 
-      m_Action: Rotation
-      m_Flags: 4
-    - m_Name: negative
-      m_Id: dccc8bc2-0f24-46ad-9624-6b79099250f2
+      m_Id: 3ca805b3-a255-4950-b58c-5345ef2f5389
       m_Path: <Keyboard>/a
       m_Interactions: 
       m_Processors: 
@@ -583,8 +535,32 @@ MonoBehaviour:
       m_Action: Rotation
       m_Flags: 8
     - m_Name: positive
-      m_Id: 8739fb12-335e-4f9b-97b2-eefd0016a0bc
+      m_Id: 355e6430-051a-439d-8847-12c59c54bba4
       m_Path: <Keyboard>/d
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Rotation
+      m_Flags: 8
+    - m_Name: Gamepad
+      m_Id: 64d5e49f-ebbf-4c7f-8154-ef4407369611
+      m_Path: 1DAxis
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Rotation
+      m_Flags: 4
+    - m_Name: negative
+      m_Id: a9077900-7589-4356-9632-3cb6668c6868
+      m_Path: <Gamepad>/leftStick/left
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Rotation
+      m_Flags: 8
+    - m_Name: positive
+      m_Id: 2f5e841f-a34f-471c-8e02-1cd0c4eda74d
+      m_Path: <Gamepad>/rightStick/right
       m_Interactions: 
       m_Processors: 
       m_Groups: 
@@ -596,12 +572,12 @@ MonoBehaviour:
     m_Name: Shoot
     m_Type: 0
     m_ExpectedControlType: 
-    m_Id: 17af8691-796e-4d01-812c-f75d0ede6344
+    m_Id: 8d539687-7997-4d7c-82f8-11f8540c178d
     m_Processors: 
     m_Interactions: 
     m_SingletonActionBindings:
     - m_Name: 
-      m_Id: 76c03e35-79ed-42cb-b1b1-24e070d568eb
+      m_Id: 96a198ba-eea2-4856-84e4-b290d38017a7
       m_Path: <Mouse>/leftButton
       m_Interactions: 
       m_Processors: 
@@ -609,7 +585,7 @@ MonoBehaviour:
       m_Action: Shoot
       m_Flags: 0
     - m_Name: 
-      m_Id: 538bf346-0c51-47c9-9416-123348b0540b
+      m_Id: 9dc49822-e6e4-41e1-81eb-9f8ca7a0941f
       m_Path: <Gamepad>/buttonSouth
       m_Interactions: 
       m_Processors: 
@@ -622,12 +598,12 @@ MonoBehaviour:
     m_Name: Reload
     m_Type: 0
     m_ExpectedControlType: 
-    m_Id: a6630669-4278-4330-bd86-07fc2a6d8353
+    m_Id: 77843ee0-524c-4637-bef7-0ff1b19d8f42
     m_Processors: 
     m_Interactions: 
     m_SingletonActionBindings:
     - m_Name: 
-      m_Id: e1aa5b8d-f4a9-4a5f-a480-c190b4c33215
+      m_Id: 48e0c82f-abc4-4259-9cd6-535655c968df
       m_Path: <Keyboard>/r
       m_Interactions: 
       m_Processors: 
@@ -635,8 +611,8 @@ MonoBehaviour:
       m_Action: Reload
       m_Flags: 0
     - m_Name: 
-      m_Id: ece90384-d1be-47b3-8a66-cb1fbd2c50eb
-      m_Path: <Gamepad>/buttonWest
+      m_Id: 4aa6892d-f3e3-4a59-9665-22141f6a1fbf
+      m_Path: <Gamepad>/buttonEast
       m_Interactions: 
       m_Processors: 
       m_Groups: 
@@ -647,7 +623,7 @@ MonoBehaviour:
   thrustParticleSystem: {fileID: 261881292}
   leftThrustParticleSystem: {fileID: 1950130085}
   rightThrustParticleSystem: {fileID: 723984641}
-  moveForce: 50
+  moveForce: 10
   rotationForce: 2.5
   thrustAudioClip: {fileID: 8300000, guid: e21c1a64ae7e4684c91d4ccbc7bbc2ca, type: 3}
 --- !u!65 &235644850
