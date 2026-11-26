@@ -23,7 +23,8 @@ Entrega: lunes 30/11/2026. Plan de producción propuesto el miércoles 25/11, po
 - [x] Verificar giro visual del dron, áreas de combate con aparición aleatoria y reintento, y daño sostenido con invulnerabilidad compartida.
 - [x] Integrar en SampleScene los power-ups de vida, combustible y reserva de munición, con nueve instancias. Verificados en Play Mode los límites, la exclusividad, la recogida única, la conservación si el recurso está lleno y el reinicio tras morir. Comprobado el espacio para la nave alrededor de los nueve recogibles durante un ciclo de los obstáculos móviles.
 - [x] Integrar el HUD de sector y recursos, con espacio para puntuación, escudo y oleadas. Verificados los eventos de recursos, disparo, recarga y reinicio. Capturas de Game View revisadas a 1920 × 1080 y 1280 × 800.
-- [ ] Implementar puntuación, récord, checkpoint persistente y máximo nivel; probar restauración sin premios duplicados.
+- [x] Integrar puntuación, récord, checkpoint persistente y máximo nivel. Verificados en Play Mode los cinco valores del GDD, el marcador y el aviso del HUD, la restauración de recursos y oleada, las penalizaciones acumuladas, el desbloqueo y la conservación del récord al iniciar una nueva partida.
+- [x] Verificar la persistencia del checkpoint, los recursos, la puntuación, el récord y el máximo nivel en dos procesos independientes de una build de prueba de Windows.
 - [ ] Probar recorrido inicial de principio a fin y generar build temprana Windows si es viable.
 **Salida mínima:** primer nivel jugable con combate, recursos y victoria/derrota. No pasar a decorado complejo antes de cerrar la mecánica.
 
@@ -36,8 +37,12 @@ Entrega: lunes 30/11/2026. Plan de producción propuesto el miércoles 25/11, po
 
 ## Sábado 28 — P0: audio, arte, cierre funcional
 - [x] Crear el prefab base de power-up y sus variantes propias de vida, combustible y munición con primitivas y materiales URP. Verificadas sus siluetas y colores desde la cámara de juego.
-- [ ] Crear los prefabs originales de baliza y puerta con primitivas; registrar autoría.
+- [x] Crear la baliza original con primitivas y materiales URP. Verificados desde la cámara sus estados inactivo y activo y comprobada la reaparición en la plataforma.
+- [ ] Crear el prefab original de la puerta con primitivas y registrar autoría.
 - [ ] Integrar recursos esenciales, iconos y música/FX seleccionados; registrar licencias y archivos realmente usados en `Docs/ASSETS.md`.
+- [ ] Mejorar la estética del HUD manteniendo su distribución aprobada.
+- [ ] Incorporar los iconos definitivos.
+- [ ] Investigar la aparición magenta de la nave en las capturas automatizadas.
 - [ ] AudioMixer Master/Music/SFX y sliders persistentes; UI de opciones y mezcla.
 - [ ] Iluminación y postprocesado por sector; revisar materiales y legibilidad. Completar audio secundario si hay margen.
 - [ ] Añadir feedback visual y sonoro al recibir daño y un parpadeo suave durante los 0,75 s de invulnerabilidad.

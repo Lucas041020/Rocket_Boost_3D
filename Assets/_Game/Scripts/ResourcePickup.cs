@@ -17,8 +17,11 @@ public sealed class ResourcePickup : MonoBehaviour
     [SerializeField, Min(1)] private int amount = 25;
     [SerializeField] private Transform visual;
     [SerializeField, Min(0f)] private float floatHeight = 0.16f;
+    [SerializeField, Tooltip("Unique and stable within the level for checkpoint restoration.")]
+    private string saveId;
 
     public ResourceType Resource => resource;
+    public string SaveId => saveId;
     public event Action<ResourcePickup, float> Collected;
 
     private bool claimed;
@@ -50,6 +53,12 @@ public sealed class ResourcePickup : MonoBehaviour
     private void OnTriggerEnter(Collider other) => TryCollect(other);
 
     private void OnTriggerStay(Collider other) => TryCollect(other);
+
+    internal void RestoreCollected()
+    {
+        claimed = true;
+        gameObject.SetActive(false);
+    }
 
     private void TryCollect(Collider other)
     {

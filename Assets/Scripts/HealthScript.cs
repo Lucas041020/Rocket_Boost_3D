@@ -42,6 +42,12 @@ public class HealthScript : MonoBehaviour
             SetHealth(CurrentHealth + cure);
     }
 
+    internal void RestoreHealth(float value)
+    {
+        if (value > 0f)
+            SetHealth(value);
+    }
+
     private void SetHealth(float value)
     {
         float newHealth = Mathf.Clamp(value, 0f, maximumHealth);

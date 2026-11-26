@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Globalization;
 using TMPro;
 using UnityEngine;
@@ -13,11 +14,15 @@ public sealed class ResourceHud : MonoBehaviour
     [SerializeField] private RectTransform ammoFill;
     [SerializeField] private TMP_Text ammoValue;
     [SerializeField] private TMP_Text reserveValue;
+    [SerializeField] private TMP_Text scoreValue;
+    [SerializeField] private GameObject checkpointNotice;
 
     private static readonly CultureInfo DisplayCulture = CultureInfo.GetCultureInfo("es-ES");
     private HealthScript health;
     private PlayerFuel fuel;
     private PlayerShooting shooting;
+    private ScoreManager scoreboard;
+    private Coroutine noticeRoutine;
 
     private void Awake()
     {
@@ -30,6 +35,7 @@ public sealed class ResourceHud : MonoBehaviour
         health = player.GetComponent<HealthScript>();
         fuel = player.GetComponent<PlayerFuel>();
         shooting = player.GetComponent<PlayerShooting>();
+        scoreboard = player.GetComponent<ScoreManager>();
     }
 
     private void OnEnable()
@@ -40,6 +46,11 @@ public sealed class ResourceHud : MonoBehaviour
             fuel.FuelChanged += ShowFuel;
         if (shooting)
             shooting.AmmoChanged += ShowAmmo;
+        if (scoreboard)
+        {
+            scoreboard.ScoreChanged += ShowScore;
+            scoreboard.CheckpointReached += ShowCheckpoint;
+        }
 
         Refresh();
     }
@@ -55,6 +66,18 @@ public sealed class ResourceHud : MonoBehaviour
             fuel.FuelChanged -= ShowFuel;
         if (shooting)
             shooting.AmmoChanged -= ShowAmmo;
+        if (scoreboard)
+        {
+            scoreboard.ScoreChanged -= ShowScore;
+            scoreboard.CheckpointReached -= ShowCheckpoint;
+        }
+        if (noticeRoutine != null)
+        {
+            StopCoroutine(noticeRoutine);
+            noticeRoutine = null;
+        }
+        if (checkpointNotice)
+            checkpointNotice.SetActive(false);
     }
 
     private void Refresh()
@@ -65,6 +88,32 @@ public sealed class ResourceHud : MonoBehaviour
             ShowFuel(fuel.CurrentFuel, fuel.MaxFuel);
         if (shooting)
             ShowAmmo(shooting.CurrentAmmo, shooting.MagazineCapacity, shooting.ReserveAmmo);
+        if (scoreboard)
+            ShowScore(scoreboard.CurrentScore);
+    }
+
+    private void ShowScore(long score)
+    {
+        if (scoreValue)
+            scoreValue.text = $"PTS {score.ToString(DisplayCulture)}";
+    }
+
+    private void ShowCheckpoint(Checkpoint checkpoint)
+    {
+        if (!checkpointNotice)
+            return;
+
+        if (noticeRoutine != null)
+            StopCoroutine(noticeRoutine);
+        checkpointNotice.SetActive(true);
+        noticeRoutine = StartCoroutine(HideCheckpointNotice());
+    }
+
+    private IEnumerator HideCheckpointNotice()
+    {
+        yield return new WaitForSecondsRealtime(2.5f);
+        checkpointNotice.SetActive(false);
+        noticeRoutine = null;
     }
 
     private void ShowHealth(float current, float maximum) => ShowResource(healthFill, healthValue, current, maximum);

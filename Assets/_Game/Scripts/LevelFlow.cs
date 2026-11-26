@@ -15,11 +15,13 @@ public sealed class LevelFlow : MonoBehaviour
     }
 
     [SerializeField, Min(0f)] private float restartDelay = 2f;
+    [SerializeField, Range(1, GameProgress.LastLevel)] private int levelNumber = 1;
 
     private HealthScript health;
     private PlayerController playerController;
 
     public State CurrentState { get; private set; } = State.Active;
+    public int LevelNumber => Mathf.Clamp(levelNumber, 1, GameProgress.LastLevel);
     public event Action<State> StateChanged;
 
     private void Awake()
@@ -41,6 +43,20 @@ public sealed class LevelFlow : MonoBehaviour
     public bool TryWin()
     {
         return !health.IsDead && TryFinish(State.Victory);
+    }
+
+    internal void RestorePosition(Transform respawnPoint)
+    {
+        var body = GetComponent<Rigidbody>();
+        transform.SetPositionAndRotation(respawnPoint.position, respawnPoint.rotation);
+        body.position = respawnPoint.position;
+        body.rotation = respawnPoint.rotation;
+        if (!body.isKinematic)
+        {
+            body.linearVelocity = Vector3.zero;
+            body.angularVelocity = Vector3.zero;
+        }
+        Physics.SyncTransforms();
     }
 
     private void HandleDeath()

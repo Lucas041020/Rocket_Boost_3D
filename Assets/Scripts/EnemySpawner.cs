@@ -23,6 +23,10 @@ public class EnemySpawner : MonoBehaviour
         [Range(1, 64)] public int spawnAttempts = 12;
         [Min(0.02f)] public float spawnRetryInterval = 0.25f;
 
+        [SerializeField, Tooltip("Unique and stable within the level for checkpoint restoration.")]
+        private string saveId;
+        public string SaveId => saveId;
+
         public Rect WorldCombatArea
         {
             get
@@ -39,6 +43,14 @@ public class EnemySpawner : MonoBehaviour
         public bool IsCompleted { get; internal set; }
         internal int ActiveCount { get; set; }
         internal float NextSpawnTime { get; set; }
+
+        internal void RestoreProgress(bool started, int destroyed)
+        {
+            DestroyedCount = Mathf.Clamp(destroyed, 0, PlannedCount);
+            SpawnedCount = DestroyedCount;
+            HasStarted = started || DestroyedCount > 0;
+            IsCompleted = DestroyedCount == PlannedCount;
+        }
     }
 
     [SerializeField] private List<SpawnGroup> spawnGroups = new();
@@ -50,6 +62,7 @@ public class EnemySpawner : MonoBehaviour
 
     public IReadOnlyList<SpawnGroup> Groups => spawnGroups;
     public event Action<SpawnGroup> WaveCompleted;
+    public event Action DroneDestroyed;
 
     private void Awake()
     {
@@ -201,9 +214,12 @@ public class EnemySpawner : MonoBehaviour
             return;
 
         group.DestroyedCount++;
-        if (group.DestroyedCount == group.PlannedCount && !group.IsCompleted)
-        {
+        bool completedNow = group.DestroyedCount == group.PlannedCount && !group.IsCompleted;
+        if (completedNow)
             group.IsCompleted = true;
+        DroneDestroyed?.Invoke();
+        if (completedNow)
+        {
             WaveCompleted?.Invoke(group);
         }
     }

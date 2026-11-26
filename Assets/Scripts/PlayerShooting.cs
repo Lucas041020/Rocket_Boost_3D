@@ -89,6 +89,13 @@ public class PlayerShooting : MonoBehaviour
         NotifyAmmoChanged();
     }
 
+    internal void RestoreAmmo(int magazine, int reserve)
+    {
+        CurrentAmmo = Mathf.Clamp(magazine, 0, MagazineCapacity);
+        ReserveAmmo = Mathf.Max(0, reserve);
+        NotifyAmmoChanged();
+    }
+
     private void NotifyAmmoChanged()
     {
         AmmoChanged?.Invoke(CurrentAmmo, MagazineCapacity, ReserveAmmo);

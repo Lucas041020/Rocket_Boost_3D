@@ -37,6 +37,8 @@ public sealed class PlayerFuel : MonoBehaviour
             SetFuel(CurrentFuel + amount);
     }
 
+    internal void RestoreFuel(float amount) => SetFuel(amount);
+
     private void SetFuel(float amount)
     {
         float newFuel = Mathf.Clamp(amount, 0f, MaxFuel);
