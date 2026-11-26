@@ -21,7 +21,8 @@ Entrega: lunes 30/11/2026. Plan de producción propuesto el miércoles 25/11, po
 - [x] Verificar daño de proyectiles y filtrado de impactos, incluidos los proyectiles rápidos.
 - [x] Integrar y verificar el dron, el daño por contacto con invulnerabilidad compartida, la oleada de tres drones y su reinicio seguro.
 - [x] Verificar giro visual del dron, áreas de combate con aparición aleatoria y reintento, y daño sostenido con invulnerabilidad compartida.
-- [ ] Implementar power-ups y HUD (vida, combustible, cargador, reserva, sector, puntuación).
+- [x] Integrar en SampleScene los power-ups de vida, combustible y reserva de munición, con nueve instancias. Verificados en Play Mode los límites, la exclusividad, la recogida única, la conservación si el recurso está lleno y el reinicio tras morir. Comprobado el espacio para la nave alrededor de los nueve recogibles durante un ciclo de los obstáculos móviles.
+- [x] Integrar el HUD de sector y recursos, con espacio para puntuación, escudo y oleadas. Verificados los eventos de recursos, disparo, recarga y reinicio. Capturas de Game View revisadas a 1920 × 1080 y 1280 × 800.
 - [ ] Implementar puntuación, récord, checkpoint persistente y máximo nivel; probar restauración sin premios duplicados.
 - [ ] Probar recorrido inicial de principio a fin y generar build temprana Windows si es viable.
 **Salida mínima:** primer nivel jugable con combate, recursos y victoria/derrota. No pasar a decorado complejo antes de cerrar la mecánica.
@@ -34,7 +35,8 @@ Entrega: lunes 30/11/2026. Plan de producción propuesto el miércoles 25/11, po
 **Salida mínima:** tres niveles completables. Si hay retraso, acortar recorridos y reducir número de enemigos, no eliminar requisitos.
 
 ## Sábado 28 — P0: audio, arte, cierre funcional
-- [ ] Crear los prefabs originales de power-up, baliza y puerta con primitivas; registrar autoría.
+- [x] Crear el prefab base de power-up y sus variantes propias de vida, combustible y munición con primitivas y materiales URP. Verificadas sus siluetas y colores desde la cámara de juego.
+- [ ] Crear los prefabs originales de baliza y puerta con primitivas; registrar autoría.
 - [ ] Integrar recursos esenciales, iconos y música/FX seleccionados; registrar licencias y archivos realmente usados en `Docs/ASSETS.md`.
 - [ ] AudioMixer Master/Music/SFX y sliders persistentes; UI de opciones y mezcla.
 - [ ] Iluminación y postprocesado por sector; revisar materiales y legibilidad. Completar audio secundario si hay margen.
