@@ -47,11 +47,21 @@ public class CollisionManager : MonoBehaviour
         {
             levelFlow.TryWin();
         }
-        else if (other.CompareTag("Explosion") && Time.time >= nextDamageTime)
+        else if (other.CompareTag("Explosion"))
         {
-            nextDamageTime = Time.time + damageCooldown;
-            health.ReduceHealth(obstacleDamage);
+            TryTakeDamage(obstacleDamage);
         }
+    }
+
+    public bool TryTakeDamage(int damage)
+    {
+        if (damage <= 0 || !isActiveAndEnabled || levelFlow.CurrentState != LevelFlow.State.Active ||
+            Time.time < nextDamageTime)
+            return false;
+
+        nextDamageTime = Time.time + damageCooldown;
+        health.ReduceHealth(damage);
+        return true;
     }
 
     private void PlayEndEffects(LevelFlow.State state)

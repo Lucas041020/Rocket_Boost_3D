@@ -30,3 +30,11 @@
 
 ## Primer bloqueo conocido (verificar antes de actuar)
 Auditoría del 24/11: `PlayerController` desconectado de `/Player` por GUID antiguo, corrección local de `CollisionManager` aún no consolidada en Git. Compilación local previa válida, Play Mode y build no comprobados. Revisar estado actual; restaurar referencia sin perder bindings, fuerzas, audio ni partículas. No asumir que otros hallazgos de la auditoría sigan vigentes.
+
+## Validación visual
+- Para tareas relacionadas con modelos, orientación, escala, iluminación o interfaces, la compilación correcta no constituye una validación suficiente.
+- Inspeccionar las referencias visuales proporcionadas por el usuario.
+- Comprobar el resultado desde la cámara real de juego.
+- Cuando las herramientas disponibles lo permitan, capturar e inspeccionar el resultado visual antes de finalizar.
+- Distinguir entre verificaciones técnicas y visuales.
+- No modificar parámetros visuales previamente aprobados sin justificación.

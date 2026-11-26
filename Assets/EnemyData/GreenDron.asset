@@ -15,4 +15,4 @@ MonoBehaviour:
   enemyName: GreenDrone
   enemyPrefab: {fileID: 1089099125859580, guid: adc8a98e73ca77a41b7d79a6beec2ccb, type: 3}
   health: 30
-  damage: 20
+  damage: 15

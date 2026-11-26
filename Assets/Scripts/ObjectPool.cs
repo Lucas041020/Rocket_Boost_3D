@@ -7,7 +7,8 @@ public class ObjectPool : MonoBehaviour
     [SerializeField] private GameObject objectPrefab;
     [SerializeField] private int poolSize = 10;
 
-    private List<GameObject> objectPoolList = new List<GameObject>();
+    private readonly List<GameObject> objectPoolList = new List<GameObject>();
+    private Transform stagingRoot;
 
     public void Start()
     {
@@ -31,8 +32,17 @@ public class ObjectPool : MonoBehaviour
         if (!objectPrefab)
             return null;
 
-        GameObject newObject = Instantiate(objectPrefab);
+        if (!stagingRoot)
+        {
+            var staging = new GameObject("Inactive Pool Staging");
+            staging.SetActive(false);
+            staging.transform.SetParent(transform, false);
+            stagingRoot = staging.transform;
+        }
+
+        GameObject newObject = Instantiate(objectPrefab, stagingRoot, true);
         newObject.SetActive(false);
+        newObject.transform.SetParent(null, true);
         objectPoolList.Add(newObject);
         return newObject;
     }

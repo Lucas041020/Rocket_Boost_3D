@@ -14,7 +14,7 @@ public class PlayerShooting : MonoBehaviour
     [Header("Shooting Settings")]
     [SerializeField] private float bulletSpeed = 20f;
     [SerializeField] private float shootRate = 0.25f;
-    [SerializeField] private float bulletDamage = 10;
+    [SerializeField, Min(1f)] private float bulletDamage = 10;
 
     public int CurrentAmmo { get; private set; }
     public int MagazineCapacity => maxAmmo;
@@ -60,10 +60,12 @@ public class PlayerShooting : MonoBehaviour
 
     private bool PrepareBullet(GameObject bullet)
     {
-        if (!bullet.TryGetComponent(out Rigidbody body) || body.isKinematic)
+        if (!bullet.TryGetComponent(out Rigidbody body) || body.isKinematic ||
+            !bullet.TryGetComponent(out BulletController projectile) || !projectile.enabled)
             return false;
 
         bullet.transform.SetPositionAndRotation(bulletSpawnPoint.position, bulletSpawnPoint.rotation);
+        projectile.PrepareShot(transform, Mathf.Max(1, Mathf.RoundToInt(bulletDamage)));
         return true;
     }
 

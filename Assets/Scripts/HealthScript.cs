@@ -17,8 +17,17 @@ public class HealthScript : MonoBehaviour
 
     private void Awake()
     {
-        maximumHealth = Mathf.Max(1f, maximumHealth);
-        CurrentHealth = maximumHealth;
+        ResetHealth(maximumHealth);
+    }
+
+    public void ResetHealth(float maxHealth)
+    {
+        float newMax = Mathf.Max(1f, maxHealth);
+        bool changed = CurrentHealth != newMax || maximumHealth != newMax;
+        maximumHealth = newMax;
+        CurrentHealth = newMax;
+        if (changed)
+            HealthChanged?.Invoke(CurrentHealth, MaxHealth);
     }
 
     public void ReduceHealth(int damage)

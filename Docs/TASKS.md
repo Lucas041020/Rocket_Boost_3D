@@ -18,8 +18,9 @@ Entrega: lunes 30/11/2026. Plan de producción propuesto el miércoles 25/11, po
 
 ## Jueves 26 — P0: vertical slice y sistemas principales
 - [x] Integrar y verificar en SampleScene el combustible y la munición con reserva, incluida la restauración al reiniciar.
-- [ ] Completar daño de proyectiles y filtrado de impactos.
-- [ ] Integrar un dron completo, una oleada de `EnemySpawner` y reinicio seguro del pool; daño por contacto controlado si basta.
+- [x] Verificar daño de proyectiles y filtrado de impactos, incluidos los proyectiles rápidos.
+- [x] Integrar y verificar el dron, el daño por contacto con invulnerabilidad compartida, la oleada de tres drones y su reinicio seguro.
+- [x] Verificar giro visual del dron, áreas de combate con aparición aleatoria y reintento, y daño sostenido con invulnerabilidad compartida.
 - [ ] Implementar power-ups y HUD (vida, combustible, cargador, reserva, sector, puntuación).
 - [ ] Implementar puntuación, récord, checkpoint persistente y máximo nivel; probar restauración sin premios duplicados.
 - [ ] Probar recorrido inicial de principio a fin y generar build temprana Windows si es viable.

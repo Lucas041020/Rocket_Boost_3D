@@ -808,7 +808,7 @@ MonoBehaviour:
   initialReserveAmmo: 30
   bulletSpeed: 20
   shootRate: 0.25
-  bulletDamage: 1
+  bulletDamage: 10
 --- !u!114 &235644855
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3266,7 +3266,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f5d42944ee546834aa6663b965b6b1e2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ObjectPool
-  objectPrefab: {fileID: 1089099125859580, guid: adc8a98e73ca77a41b7d79a6beec2ccb, type: 3}
+  objectPrefab: {fileID: 6681925567414851009, guid: b37864e25c30d9e47a187d61fc214a94, type: 3}
   poolSize: 3
 --- !u!1001 &329546488
 PrefabInstance:
@@ -9569,6 +9569,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: AlienFighterWhite
       objectReference: {fileID: 0}
+    - target: {fileID: 1062015658370612, guid: e18a33b201b7d4b41a22a039bc5602bb, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4618902517328562, guid: e18a33b201b7d4b41a22a039bc5602bb, type: 3}
       propertyPath: m_LocalPosition.x
       value: 25.92
@@ -9616,6 +9620,12 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 1062015658370612, guid: e18a33b201b7d4b41a22a039bc5602bb, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2029112441}
+    - targetCorrespondingSourceObject: {fileID: 1062015658370612, guid: e18a33b201b7d4b41a22a039bc5602bb, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2029112446}
+    - targetCorrespondingSourceObject: {fileID: 1062015658370612, guid: e18a33b201b7d4b41a22a039bc5602bb, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2029112445}
   m_SourcePrefab: {fileID: 100100000, guid: e18a33b201b7d4b41a22a039bc5602bb, type: 3}
 --- !u!1 &1615310375
 GameObject:
@@ -12250,6 +12260,37 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 8490150674736346385, guid: 2d2baf9e37e36e045abf18859d4bb082, type: 3}
+--- !u!1 &1938766540
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1938766541}
+  m_Layer: 0
+  m_Name: GreenWaveSpawn
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1938766541
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1938766540}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 3.463091, y: 8.87, z: -36.443428}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1952980885}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1950130082
 GameObject:
   m_ObjectHideFlags: 0
@@ -14557,6 +14598,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1952980885}
+  - component: {fileID: 1952980886}
   m_Layer: 0
   m_Name: EnemyPools
   m_TagString: Untagged
@@ -14580,8 +14622,41 @@ Transform:
   - {fileID: 1791600564}
   - {fileID: 301606082}
   - {fileID: 707946406}
+  - {fileID: 1938766541}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1952980886
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1952980884}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 15f07b8072c9b5344a49f0974b65eab2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemySpawner
+  spawnGroups:
+  - enemyPool: {fileID: 301606083}
+    spawnPoint: {fileID: 1938766541}
+    startX: 20
+    enemyCount: 3
+    spawnInterval: 2
+    spawnSpacing: {x: 3, y: 0}
+    useCombatArea: 1
+    combatArea:
+      serializedVersion: 2
+      x: -5.92
+      y: -7.87
+      width: 19
+      height: 13
+    minimumPlayerDistance: 4
+    spawnBlockingLayers:
+      serializedVersion: 2
+      m_Bits: 4294967295
+    spawnAttempts: 12
+    spawnRetryInterval: 0.25
 --- !u!1001 &1982054490
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -14666,11 +14741,54 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 02bcf7b64cadb484ca85920da727f3a9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FlyingEnemy
+  data: {fileID: 0}
   detectionRange: 5
   loseRange: 7
   moveSpeed: 2
   floatingHeight: 1
   floatingDuration: 1
+  facingPivot: {fileID: 0}
+  turnSpeed: 360
+--- !u!114 &2029112445
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2029112437}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 459797c072551014183a54771fbe71d5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HealthScript
+  maximumHealth: 100
+--- !u!54 &2029112446
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2029112437}
+  serializedVersion: 5
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 1
+  m_IsKinematic: 0
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 0
 --- !u!1001 &2068206326
 PrefabInstance:
   m_ObjectHideFlags: 0
