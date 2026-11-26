@@ -55,6 +55,7 @@ public class FlyingEnemy : MonoBehaviour
         floatingTween.Kill();
         floatingTween = transform
         .DOMove(startPosition,Mathf.Max(0.1f,(Vector3.Distance(transform.position,startPosition)) / moveSpeed))
+        .SetLink(gameObject)
         .SetEase(Ease.Linear)
         .OnComplete(()=>StartFloating());
     }
@@ -64,6 +65,7 @@ public class FlyingEnemy : MonoBehaviour
         currentState = EnemyState.Chasing;
         floatingTween.Kill();
         floatingTween = transform.DOMove(playerTransform.position,Mathf.Max(0.1f,distanceToPlayer / moveSpeed))
+        .SetLink(gameObject)
         .SetEase(Ease.Linear);
     }
 
@@ -71,6 +73,7 @@ public class FlyingEnemy : MonoBehaviour
     {
         floatingTween = transform.DOMoveY(startPosition.y+
         floatingHeight,floatingDuration)
+        .SetLink(gameObject)
         .SetLoops(-1, LoopType.Yoyo)
         .SetEase(Ease.InOutSine);
     }

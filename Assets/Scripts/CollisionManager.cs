@@ -1,6 +1,6 @@
-using System.Collections;
 using UnityEngine;
 
+[RequireComponent(typeof(HealthScript), typeof(LevelFlow), typeof(AudioSource))]
 public class CollisionManager : MonoBehaviour
 {
     [Header("Audio Settings")]
@@ -11,45 +11,58 @@ public class CollisionManager : MonoBehaviour
     [SerializeField] private ParticleSystem explosionParticleSystem;
     [SerializeField] private ParticleSystem landingParticleSystem;
 
-    AudioSource audioSource;
+    [Header("Obstacle Damage")]
+    [SerializeField, Min(1)] private int obstacleDamage = 25;
+    [SerializeField, Min(0.02f)] private float damageCooldown = 0.75f;
 
-    bool isControllable = true;
+    private HealthScript health;
+    private LevelFlow levelFlow;
+    private AudioSource audioSource;
+    private float nextDamageTime;
 
-    void Start()
+    private void Awake()
     {
+        health = GetComponent<HealthScript>();
+        levelFlow = GetComponent<LevelFlow>();
         audioSource = GetComponent<AudioSource>();
     }
 
-    void OnCollisionEnter(Collision collision)
+    private void OnEnable()
     {
-        if(!isControllable) return;
-        switch (collision.gameObject.tag)
-        {
-            case "LaunchPad":
-                Debug.Log("LaunchPad");
-                break;
-            case "LandingPad":
-                ManageCollision(landingAudioClip, landingParticleSystem);
-                break;
-            case "Explosion":
-                ManageCollision(explosionAudioClip, explosionParticleSystem);
-                break;
-            default:
-                break;
-        }
-        
+        levelFlow.StateChanged += PlayEndEffects;
     }
 
-    /// <summary>
-    /// 
-    /// </summary>
-    /// <param name="audioClip"></param>
-    private void ManageCollision(AudioClip audioClip, ParticleSystem particleSystem)
+    private void OnDisable()
     {
-        isControllable = false;
-        audioSource.Stop();
-        audioSource.PlayOneShot(audioClip);
-        particleSystem.Play();
-        GetComponent<PlayerController>().enabled = isControllable;
+        levelFlow.StateChanged -= PlayEndEffects;
+    }
+
+    private void OnCollisionEnter(Collision collision)
+    {
+        if (!isActiveAndEnabled || levelFlow.CurrentState != LevelFlow.State.Active)
+            return;
+
+        GameObject other = collision.gameObject;
+        if (other.CompareTag("LandingPad"))
+        {
+            levelFlow.TryWin();
+        }
+        else if (other.CompareTag("Explosion") && Time.time >= nextDamageTime)
+        {
+            nextDamageTime = Time.time + damageCooldown;
+            health.ReduceHealth(obstacleDamage);
+        }
+    }
+
+    private void PlayEndEffects(LevelFlow.State state)
+    {
+        bool victory = state == LevelFlow.State.Victory;
+        AudioClip clip = victory ? landingAudioClip : explosionAudioClip;
+        ParticleSystem particles = victory ? landingParticleSystem : explosionParticleSystem;
+
+        if (clip)
+            audioSource.PlayOneShot(clip);
+        if (particles)
+            particles.Play();
     }
 }

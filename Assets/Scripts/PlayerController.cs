@@ -35,11 +35,21 @@ public class PlayerController : MonoBehaviour
         reload.Enable();
     }
 
-    private void Start()
+    private void Awake()
     {
         rb = GetComponent<Rigidbody>();
         audioSource = GetComponent<AudioSource>();
         playerShooting = GetComponent<PlayerShooting>();
+    }
+
+    private void OnDisable()
+    {
+        thrust.Disable();
+        rotation.Disable();
+        shoot.Disable();
+        reload.Disable();
+        StopThrusting();
+        StopRotation();
     }
 
     private void FixedUpdate()
@@ -88,8 +98,10 @@ public class PlayerController : MonoBehaviour
     /// </summary>
     private void StopRotation()
     {
-        rightThrustParticleSystem.Stop();
-        leftThrustParticleSystem.Stop();
+        if (rightThrustParticleSystem)
+            rightThrustParticleSystem.Stop();
+        if (leftThrustParticleSystem)
+            leftThrustParticleSystem.Stop();
     }
 
     /// <summary>
@@ -140,8 +152,10 @@ public class PlayerController : MonoBehaviour
     /// </summary>
     private void StopThrusting()
     {
-        thrustParticleSystem.Stop();
-        audioSource.Stop();
+        if (thrustParticleSystem)
+            thrustParticleSystem.Stop();
+        if (audioSource)
+            audioSource.Stop();
     }
 
     /// <summary>

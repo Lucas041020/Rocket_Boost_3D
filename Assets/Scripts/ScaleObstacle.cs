@@ -10,6 +10,7 @@ public class ScaleObstacle : MonoBehaviour
     void Start()
     {
         transform.DOScale(transform.localScale + scale, duration)
+            .SetLink(gameObject)
             .SetEase(Ease.InOutSine)
             .SetLoops(-1,LoopType.Yoyo)
             .SetDelay(delay);

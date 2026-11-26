@@ -12,11 +12,12 @@ Entrega: lunes 30/11/2026. Plan de producción propuesto el miércoles 25/11, po
 - [ ] Revisar cambios locales, referencias, paquetes y material antes de consolidar una base estable.
 - [ ] Restaurar `PlayerController` en `/Player` conservando bindings, fuerzas, partículas y audio; confirmar corrección de `CollisionManager` y ausencia de referencias perdidas del jugador.
 - [ ] Compilar y probar despegue, giro, disparo y recarga existentes en Play Mode; documentar fallos reales.
-- [ ] Conservar escena original y preparar una primera zona jugable; completar victoria por aterrizaje, daño, muerte y reinicio básico si hay tiempo.
+- [ ] Conservar escena original y preparar una primera zona jugable.
+- [x] Integrar y verificar en SampleScene vida, curación, daño por obstáculos, derrota con reinicio y victoria por aterrizaje.
 **Salida mínima:** nave controlable, sin errores bloqueantes de compilación ni referencias del controlador perdidas. Hacer commit de la base validada con autorización.
 
 ## Jueves 26 — P0: vertical slice y sistemas principales
-- [ ] Completar vida, daño de proyectiles, filtrado de impactos, munición con reserva, combustible y muerte/reinicio.
+- [ ] Completar daño de proyectiles, filtrado de impactos, munición con reserva y combustible.
 - [ ] Integrar un dron completo, una oleada de `EnemySpawner` y reinicio seguro del pool; daño por contacto controlado si basta.
 - [ ] Implementar power-ups y HUD (vida, combustible, cargador, reserva, sector, puntuación).
 - [ ] Implementar puntuación, récord, checkpoint persistente y máximo nivel; probar restauración sin premios duplicados.

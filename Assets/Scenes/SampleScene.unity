@@ -443,6 +443,7 @@ GameObject:
   - component: {fileID: 235644854}
   - component: {fileID: 235644855}
   - component: {fileID: 235644856}
+  - component: {fileID: 235644857}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -690,6 +691,8 @@ MonoBehaviour:
   landingAudioClip: {fileID: 8300000, guid: 4b5b13dc4e8bb4b4cb8ac26aa5392a63, type: 3}
   explosionParticleSystem: {fileID: 1413708791}
   landingParticleSystem: {fileID: 1728761256}
+  obstacleDamage: 25
+  damageCooldown: 0.75
 --- !u!82 &235644853
 AudioSource:
   m_ObjectHideFlags: 0
@@ -831,7 +834,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 459797c072551014183a54771fbe71d5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
-  health: 100
+  maximumHealth: 100
+--- !u!114 &235644857
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 235644847}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 42bd2bf8e2e477d47a96a398d851d678, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LevelFlow
+  restartDelay: 2
 --- !u!1001 &241130988
 PrefabInstance:
   m_ObjectHideFlags: 0
