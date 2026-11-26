@@ -1,54 +1,94 @@
+using System;
 using UnityEngine;
+using UnityEngine.Serialization;
 
+[RequireComponent(typeof(ObjectPool))]
 public class PlayerShooting : MonoBehaviour
 {
-    [Header("Ammo Setting")]
-    [SerializeField] private int currentAmmo = 10;
-    [SerializeField] private int maxAmmo = 10;
-    [SerializeField] private bool infiniteAmmo = false;
+    [Header("Ammo Settings")]
+    [FormerlySerializedAs("currentAmmo")]
+    [SerializeField, Min(0)] private int initialAmmo = 10;
+    [SerializeField, Min(1)] private int maxAmmo = 10;
+    [SerializeField, Min(0)] private int initialReserveAmmo = 30;
 
     [Header("Shooting Settings")]
     [SerializeField] private float bulletSpeed = 20f;
     [SerializeField] private float shootRate = 0.25f;
     [SerializeField] private float bulletDamage = 10;
 
+    public int CurrentAmmo { get; private set; }
+    public int MagazineCapacity => maxAmmo;
+    public int ReserveAmmo { get; private set; }
+
+    public event Action<int, int, int> AmmoChanged;
+
     private Transform bulletSpawnPoint;
-
     private ObjectPool bulletPool;
+    private float lastShotTime;
 
-    private float lastShotTime = 0f;
-
-    void Start()
+    private void Awake()
     {
+        maxAmmo = Mathf.Max(1, maxAmmo);
+        CurrentAmmo = Mathf.Clamp(initialAmmo, 0, maxAmmo);
+        ReserveAmmo = Mathf.Max(0, initialReserveAmmo);
         bulletSpawnPoint = transform.Find("ShootPoint");
         bulletPool = GetComponent<ObjectPool>();
     }
 
     public bool CanShoot()
     {
-        return ((Time.time - lastShotTime >= shootRate) && (infiniteAmmo || currentAmmo > 0));
+        return CurrentAmmo > 0 && Time.time - lastShotTime >= shootRate;
     }
 
     public void Shoot()
     {
-        if (CanShoot())
-        {
-            lastShotTime = Time.time;
+        if (!CanShoot() || !bulletPool || !bulletSpawnPoint)
+            return;
 
-            if(!infiniteAmmo) currentAmmo--;
+        GameObject bullet = bulletPool.GetObjectFromPool(PrepareBullet);
+        if (!bullet || !bullet.activeInHierarchy)
+            return;
 
-            GameObject bullet = bulletPool.GetObjectFromPool();
-            bullet.transform.position = bulletSpawnPoint.position;
-            bullet.transform.rotation = bulletSpawnPoint.rotation;
+        Rigidbody body = bullet.GetComponent<Rigidbody>();
+        body.angularVelocity = Vector3.zero;
+        body.linearVelocity = bulletSpawnPoint.up * bulletSpeed;
 
-            Rigidbody bulletRigidBody = bullet.GetComponent<Rigidbody>();
-            bulletRigidBody.linearVelocity = bulletSpawnPoint.up * bulletSpeed;
-        }
+        lastShotTime = Time.time;
+        CurrentAmmo--;
+        NotifyAmmoChanged();
+    }
+
+    private bool PrepareBullet(GameObject bullet)
+    {
+        if (!bullet.TryGetComponent(out Rigidbody body) || body.isKinematic)
+            return false;
+
+        bullet.transform.SetPositionAndRotation(bulletSpawnPoint.position, bulletSpawnPoint.rotation);
+        return true;
     }
 
     public void Reload()
     {
-        currentAmmo += maxAmmo - currentAmmo;
+        int transferred = Mathf.Min(MagazineCapacity - CurrentAmmo, ReserveAmmo);
+        if (transferred <= 0)
+            return;
+
+        CurrentAmmo += transferred;
+        ReserveAmmo -= transferred;
+        NotifyAmmoChanged();
     }
 
+    public void AddReserveAmmo(int amount)
+    {
+        if (amount <= 0 || ReserveAmmo == int.MaxValue)
+            return;
+
+        ReserveAmmo = (int)Math.Min((long)ReserveAmmo + amount, int.MaxValue);
+        NotifyAmmoChanged();
+    }
+
+    private void NotifyAmmoChanged()
+    {
+        AmmoChanged?.Invoke(CurrentAmmo, MagazineCapacity, ReserveAmmo);
+    }
 }

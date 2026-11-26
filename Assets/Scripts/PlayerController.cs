@@ -2,6 +2,7 @@ using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+[RequireComponent(typeof(PlayerFuel))]
 public class PlayerController : MonoBehaviour
 {
     [Header("Input Actions")]
@@ -26,6 +27,7 @@ public class PlayerController : MonoBehaviour
     Rigidbody rb;
     AudioSource audioSource;
     PlayerShooting playerShooting;
+    private PlayerFuel playerFuel;
 
     private void OnEnable()
     {
@@ -40,6 +42,7 @@ public class PlayerController : MonoBehaviour
         rb = GetComponent<Rigidbody>();
         audioSource = GetComponent<AudioSource>();
         playerShooting = GetComponent<PlayerShooting>();
+        playerFuel = GetComponent<PlayerFuel>();
     }
 
     private void OnDisable()
@@ -137,14 +140,14 @@ public class PlayerController : MonoBehaviour
     /// </summary>
     private void ProcessThrust()
     {
-        if (thrust.IsPressed())
-        {
-            StartThrusting();
-        }
+        float fraction = thrust.IsPressed() ? playerFuel.ConsumeForThrust(Time.fixedDeltaTime) : 0f;
+        if (fraction > 0f)
+            rb.AddRelativeForce(Vector3.up * (moveForce * fraction));
+
+        if (fraction > 0f && playerFuel.CurrentFuel > 0f)
+            StartThrustEffects();
         else
-        {
             StopThrusting();
-        }
     }
 
     /// <summary>
@@ -161,11 +164,8 @@ public class PlayerController : MonoBehaviour
     /// <summary>
     /// 
     /// </summary>
-    private void StartThrusting()
+    private void StartThrustEffects()
     {
-        
-        rb.AddRelativeForce(Vector3.up*moveForce);
-
         if (!thrustParticleSystem.isPlaying)
         {
             thrustParticleSystem.Play();

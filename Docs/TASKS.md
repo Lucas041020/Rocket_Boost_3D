@@ -17,7 +17,8 @@ Entrega: lunes 30/11/2026. Plan de producción propuesto el miércoles 25/11, po
 **Salida mínima:** nave controlable, sin errores bloqueantes de compilación ni referencias del controlador perdidas. Hacer commit de la base validada con autorización.
 
 ## Jueves 26 — P0: vertical slice y sistemas principales
-- [ ] Completar daño de proyectiles, filtrado de impactos, munición con reserva y combustible.
+- [x] Integrar y verificar en SampleScene el combustible y la munición con reserva, incluida la restauración al reiniciar.
+- [ ] Completar daño de proyectiles y filtrado de impactos.
 - [ ] Integrar un dron completo, una oleada de `EnemySpawner` y reinicio seguro del pool; daño por contacto controlado si basta.
 - [ ] Implementar power-ups y HUD (vida, combustible, cargador, reserva, sector, puntuación).
 - [ ] Implementar puntuación, récord, checkpoint persistente y máximo nivel; probar restauración sin premios duplicados.
@@ -36,6 +37,7 @@ Entrega: lunes 30/11/2026. Plan de producción propuesto el miércoles 25/11, po
 - [ ] Integrar recursos esenciales, iconos y música/FX seleccionados; registrar licencias y archivos realmente usados en `Docs/ASSETS.md`.
 - [ ] AudioMixer Master/Music/SFX y sliders persistentes; UI de opciones y mezcla.
 - [ ] Iluminación y postprocesado por sector; revisar materiales y legibilidad. Completar audio secundario si hay margen.
+- [ ] Añadir feedback visual y sonoro al recibir daño y un parpadeo suave durante los 0,75 s de invulnerabilidad.
 - [ ] Ajustar controles, dificultad, suministro de recursos; probar la build completa.
 **Salida mínima:** todos los requisitos funcionales del profesor. Congelar nuevas funcionalidades al terminar el día.
 

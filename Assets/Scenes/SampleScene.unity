@@ -444,6 +444,7 @@ GameObject:
   - component: {fileID: 235644855}
   - component: {fileID: 235644856}
   - component: {fileID: 235644857}
+  - component: {fileID: 235644858}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -802,9 +803,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8ff0b9471f2543340ac7341c3b80a063, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerShooting
-  currentAmmo: 10
+  initialAmmo: 10
   maxAmmo: 10
-  infiniteAmmo: 0
+  initialReserveAmmo: 30
   bulletSpeed: 20
   shootRate: 0.25
   bulletDamage: 1
@@ -848,6 +849,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LevelFlow
   restartDelay: 2
+--- !u!114 &235644858
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 235644847}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0cc10b058b9401d48b16441edd32a958, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerFuel
+  maxFuel: 100
+  consumptionPerSecond: 5
 --- !u!1001 &241130988
 PrefabInstance:
   m_ObjectHideFlags: 0

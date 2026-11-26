@@ -28,6 +28,9 @@ public class ObjectPool : MonoBehaviour
     /// <returns>GameObject</returns>
     private GameObject CreateNewObject()
     {
+        if (!objectPrefab)
+            return null;
+
         GameObject newObject = Instantiate(objectPrefab);
         newObject.SetActive(false);
         objectPoolList.Add(newObject);
@@ -36,21 +39,27 @@ public class ObjectPool : MonoBehaviour
 
     public GameObject GetObjectFromPool()
     {
-        GameObject theObject = objectPoolList.Find(obj => !obj.activeInHierarchy);
+        return GetObjectFromPool(null);
+    }
 
-        if(theObject == null)
-        {
-            theObject = CreateNewObject();
-        }
+    public GameObject GetObjectFromPool(Predicate<GameObject> prepare)
+    {
+        GameObject pooledObject = objectPoolList.Find(obj => obj && !obj.activeInHierarchy);
+        if (!pooledObject)
+            pooledObject = CreateNewObject();
 
-        theObject.SetActive(true);
-        return theObject;
+        if (!pooledObject || (prepare != null && !prepare(pooledObject)))
+            return null;
+
+        pooledObject.SetActive(true);
+        return pooledObject;
     }
 
     public GameObject GetObjectFromPool(Vector3 spawnPosition)
     {
         GameObject theObject = GetObjectFromPool();
-        theObject.transform.position = spawnPosition;
+        if (theObject)
+            theObject.transform.position = spawnPosition;
         return theObject;
     }
 }
