@@ -10,7 +10,8 @@ public sealed class ResourcePickup : MonoBehaviour
     {
         Health,
         Fuel,
-        Ammo
+        Ammo,
+        Shield
     }
 
     [SerializeField] private ResourceType resource;
@@ -107,6 +108,9 @@ public sealed class ResourcePickup : MonoBehaviour
                 int previousReserve = shooting.ReserveAmmo;
                 shooting.AddReserveAmmo(amount);
                 return shooting.ReserveAmmo - previousReserve;
+
+            case ResourceType.Shield when player.TryGetComponent(out PlayerShield shield):
+                return shield.TryActivate() ? shield.Duration : 0f;
 
             default:
                 return 0f;

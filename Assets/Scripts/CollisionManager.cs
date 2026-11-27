@@ -17,6 +17,7 @@ public class CollisionManager : MonoBehaviour
 
     private HealthScript health;
     private LevelFlow levelFlow;
+    private PlayerShield shield;
     private AudioSource audioSource;
     private float nextDamageTime;
 
@@ -24,6 +25,7 @@ public class CollisionManager : MonoBehaviour
     {
         health = GetComponent<HealthScript>();
         levelFlow = GetComponent<LevelFlow>();
+        shield = GetComponent<PlayerShield>();
         audioSource = GetComponent<AudioSource>();
     }
 
@@ -56,7 +58,7 @@ public class CollisionManager : MonoBehaviour
     public bool TryTakeDamage(int damage)
     {
         if (damage <= 0 || !isActiveAndEnabled || levelFlow.CurrentState != LevelFlow.State.Active ||
-            Time.time < nextDamageTime)
+            (shield && shield.IsActive) || Time.time < nextDamageTime)
             return false;
 
         nextDamageTime = Time.time + damageCooldown;

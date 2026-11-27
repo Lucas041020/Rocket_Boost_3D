@@ -39,6 +39,7 @@ public class EnemySpawner : MonoBehaviour
         public int PlannedCount { get; internal set; }
         public int SpawnedCount { get; internal set; }
         public int DestroyedCount { get; internal set; }
+        public int RemainingCount => PlannedCount - DestroyedCount;
         public bool HasStarted { get; internal set; }
         public bool IsCompleted { get; internal set; }
         internal int ActiveCount { get; set; }
@@ -62,6 +63,7 @@ public class EnemySpawner : MonoBehaviour
 
     public IReadOnlyList<SpawnGroup> Groups => spawnGroups;
     public event Action<SpawnGroup> WaveCompleted;
+    public event Action<SpawnGroup> WaveRestored;
     public event Action DroneDestroyed;
 
     private void Awake()
@@ -72,6 +74,12 @@ public class EnemySpawner : MonoBehaviour
 
         foreach (var group in spawnGroups)
             group.PlannedCount = Mathf.Max(0, group.enemyCount);
+    }
+
+    internal void RestoreWave(SpawnGroup group, bool started, int destroyed)
+    {
+        group.RestoreProgress(started, destroyed);
+        WaveRestored?.Invoke(group);
     }
 
     private void Update()

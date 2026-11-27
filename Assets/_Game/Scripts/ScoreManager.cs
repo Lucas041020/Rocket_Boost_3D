@@ -213,6 +213,7 @@ public sealed class ScoreManager : MonoBehaviour
 
     private void RestoreCheckpoint(Checkpoint checkpoint)
     {
+        GetComponent<PlayerShield>()?.Clear();
         flow.RestorePosition(checkpoint.RespawnPoint);
         health.RestoreHealth(retryState.health);
         fuel.RestoreFuel(retryState.fuel);
@@ -244,7 +245,7 @@ public sealed class ScoreManager : MonoBehaviour
                     if (savedWave.id != group.SaveId)
                         continue;
 
-                    group.RestoreProgress(savedWave.started, savedWave.destroyed);
+                    spawner.RestoreWave(group, savedWave.started, savedWave.destroyed);
                     break;
                 }
             }

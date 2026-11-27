@@ -30,7 +30,8 @@ Entrega: lunes 30/11/2026. Plan de producción propuesto el miércoles 25/11, po
 
 ## Viernes 27 — P0: progresión y niveles
 - [ ] Crear menú, navegación, pausa y créditos básicos; implementar selección de nivel y continuar según GDD.
-- [ ] Implementar escudo temporal, indicador y puertas por oleadas; comprobar spawns pendientes y reinicios.
+- [x] Integrar en SampleScene el escudo de cinco segundos, sus dos recogibles y el HUD. Comprobados en Play Mode el bloqueo de daño, el reinicio de duración, el tiempo de juego, los 25 puntos y la limpieza al morir, aterrizar en meta y restaurar un checkpoint.
+- [x] Vincular la puerta a la oleada de tres drones en SampleScene. Comprobados el contador de apariciones pendientes, el bloqueo físico hasta la apertura, el paso de la nave y la restauración de oleadas, puertas y recogibles sin repetir puntos ni eventos. La oleada se completó con nueve proyectiles reales del cargador inicial.
 - [ ] Construir los niveles 2 y 3 reutilizando prefabs, obstáculos y sistemas; un checkpoint y meta por nivel, victoria final.
 - [ ] Validar la transición entre las tres escenas y persistencia básica en build.
 **Salida mínima:** tres niveles completables. Si hay retraso, acortar recorridos y reducir número de enemigos, no eliminar requisitos.
@@ -38,7 +39,7 @@ Entrega: lunes 30/11/2026. Plan de producción propuesto el miércoles 25/11, po
 ## Sábado 28 — P0: audio, arte, cierre funcional
 - [x] Crear el prefab base de power-up y sus variantes propias de vida, combustible y munición con primitivas y materiales URP. Verificadas sus siluetas y colores desde la cámara de juego.
 - [x] Crear la baliza original con primitivas y materiales URP. Verificados desde la cámara sus estados inactivo y activo y comprobada la reaparición en la plataforma.
-- [ ] Crear el prefab original de la puerta con primitivas y registrar autoría.
+- [x] Crear el prefab original de la puerta con primitivas, dos paneles y señalización roja y verde. Autoría registrada en `Docs/ASSETS.md`. Capturas del recogible, el escudo activo con HUD y ambos estados de la puerta revisadas desde la cámara de juego en [Recordings/Escudo-Puerta](../Recordings/Escudo-Puerta).
 - [ ] Integrar recursos esenciales, iconos y música/FX seleccionados; registrar licencias y archivos realmente usados en `Docs/ASSETS.md`.
 - [ ] Mejorar la estética del HUD manteniendo su distribución aprobada.
 - [ ] Incorporar los iconos definitivos.
