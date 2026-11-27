@@ -1,3 +1,4 @@
+using System;
 using System.Globalization;
 using TMPro;
 using UnityEngine;
@@ -11,17 +12,24 @@ public sealed class MainMenuController : MonoBehaviour
     [SerializeField] private MenuPanel story;
     [SerializeField] private MenuPanel credits;
     [SerializeField] private MenuPanel confirmation;
+    [SerializeField] private MenuPanel levelActions;
     [SerializeField] private OptionsPanel options;
     [SerializeField] private LevelSelectPanel levelSelection;
     [SerializeField] private Button continueButton;
     [SerializeField] private TMP_Text saveStatus;
     [SerializeField] private TMP_Text bestScore;
+    [SerializeField] private TMP_Text confirmationTitle;
     [SerializeField] private TMP_Text confirmationMessage;
+    [SerializeField] private TMP_Text confirmationButtonLabel;
+    [SerializeField] private TMP_Text selectedLevelTitle;
+    [SerializeField] private Button continueLevelButton;
+    [SerializeField] private TMP_Text startLevelButtonLabel;
 
     private MenuPanel current;
     private MenuPanel confirmationOrigin;
-    private int pendingLevel;
-    private bool showStory;
+    private MenuPanel storyOrigin;
+    private Action confirmedAction;
+    private int selectedLevel;
 
     private void Awake()
     {
@@ -50,6 +58,10 @@ public sealed class MainMenuController : MonoBehaviour
 
         if (current == confirmation)
             CancelConfirmation();
+        else if (current == story)
+            BackFromStory();
+        else if (current == levelActions)
+            BackFromLevel();
         else if (current != home)
             ShowHome();
     }
@@ -66,7 +78,17 @@ public sealed class MainMenuController : MonoBehaviour
         SwitchTo(home);
     }
 
-    public void NewGame() => RequestStart(1, true);
+    public void NewGame()
+    {
+        if (GameScenes.IsLoading || !GameScenes.IsLevelAvailable(1))
+            return;
+
+        if (GameProgress.SavedLevel is int saved)
+            ConfirmReplacement($"Se sustituirá la partida guardada de {GameScenes.LevelName(saved)} al comenzar una nueva partida.",
+                () => ShowStory(home));
+        else
+            ShowStory(home);
+    }
 
     public void ContinueGame()
     {
@@ -74,11 +96,11 @@ public sealed class MainMenuController : MonoBehaviour
             ShowHome();
     }
 
-    public void ShowLevels()
-    {
-        levelSelection.Refresh();
-        SwitchTo(levelSelection.Panel);
-    }
+    public void ShowLevels() => ShowLevelList();
+
+    public void BackFromLevel() => ShowLevelList(selectedLevel);
+
+    public void BackFromStory() => SwitchTo(storyOrigin);
 
     public void ShowOptions() => SwitchTo(options.Panel);
     public void ShowCredits() => SwitchTo(credits);
@@ -88,40 +110,107 @@ public sealed class MainMenuController : MonoBehaviour
 
     public void ConfirmStart()
     {
-        if (showStory)
-            SwitchTo(story);
-        else if (!GameProgress.TryStartLevel(pendingLevel))
-            ShowLevels();
+        if (current != confirmation || GameScenes.IsLoading)
+            return;
+
+        var action = confirmedAction;
+        confirmedAction = null;
+        action?.Invoke();
     }
 
-    public void CancelConfirmation() => SwitchTo(confirmationOrigin);
-
-    private void SelectLevel(int level) => RequestStart(level, false);
-
-    private void RequestStart(int level, bool withStory)
+    public void CancelConfirmation()
     {
-        if (GameScenes.IsLoading || !GameScenes.IsLevelAvailable(level))
+        confirmedAction = null;
+        SwitchTo(confirmationOrigin);
+    }
+
+    public void ContinueLevel()
+    {
+        if (current != levelActions || GameScenes.IsLoading)
             return;
 
-        pendingLevel = level;
-        showStory = withStory;
-        if (!GameProgress.HasSavedGame)
+        if (!GameProgress.TryContinue(selectedLevel) && !GameScenes.IsLoading)
+            ShowLevelActions();
+    }
+
+    public void StartOrRestartLevel()
+    {
+        int level = selectedLevel;
+        if (current != levelActions || GameScenes.IsLoading)
+            return;
+
+        int? saved = GameProgress.SavedLevel;
+        if (saved == level)
         {
-            ConfirmStart();
-            return;
+            AskConfirmation("¿Reiniciar nivel?", "Se perderá el progreso realizado en este nivel. ¿Quieres reiniciarlo?",
+                "Reiniciar nivel", () =>
+                {
+                    if (!GameProgress.TryRestartSavedLevel(level))
+                        ShowLevelActions();
+                });
         }
+        else if (saved is int otherLevel)
+            ConfirmReplacement(
+                $"Se sustituirá la partida guardada de {GameScenes.LevelName(otherLevel)} al iniciar {GameScenes.LevelName(level)}.",
+                () => StartSelectedLevel(level));
+        else if (level == 1)
+            ShowStory(levelActions);
+        else
+            StartSelectedLevel(level);
+    }
 
+    private void SelectLevel(int level)
+    {
+        selectedLevel = level;
+        ShowLevelActions();
+    }
+
+    private void ShowLevelActions()
+    {
+        bool hasSave = GameProgress.SavedLevel == selectedLevel;
+        selectedLevelTitle.text = GameScenes.LevelName(selectedLevel);
+        continueLevelButton.interactable = hasSave;
+        startLevelButtonLabel.text = hasSave ? "Reiniciar nivel" : "Iniciar nivel";
+        SwitchTo(levelActions);
+    }
+
+    private void ShowLevelList(int? preferredLevel = null)
+    {
+        levelSelection.Refresh();
+        SwitchTo(levelSelection.Panel, preferredLevel is int level ? levelSelection.GetLevelButton(level) : null);
+    }
+
+    private void ShowStory(MenuPanel origin)
+    {
+        storyOrigin = origin;
+        SwitchTo(story);
+    }
+
+    private void StartSelectedLevel(int level)
+    {
+        if (!GameProgress.TryStartLevel(level))
+            ShowLevelActions();
+    }
+
+    private void ConfirmReplacement(string message, Action action) =>
+        AskConfirmation("¿Sustituir la partida?", message, "Sustituir", action);
+
+    private void AskConfirmation(string title, string message, string actionLabel, Action action)
+    {
         confirmationOrigin = current;
-        confirmationMessage.text = $"Se sustituirá la partida guardada al empezar {GameScenes.LevelName(level)}.";
+        confirmedAction = action;
+        confirmationTitle.text = title;
+        confirmationMessage.text = message;
+        confirmationButtonLabel.text = actionLabel;
         SwitchTo(confirmation);
     }
 
-    private void SwitchTo(MenuPanel panel)
+    private void SwitchTo(MenuPanel panel, Selectable preferredSelection = null)
     {
         if (current && current != panel)
             current.Hide();
         current = panel;
-        current.Show();
+        current.Show(preferredSelection);
     }
 
     internal static string FormatScore(long score) =>

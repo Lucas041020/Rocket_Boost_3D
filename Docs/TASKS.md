@@ -30,6 +30,7 @@ Entrega: lunes 30/11/2026. Plan de producción propuesto el miércoles 25/11, po
 
 ## Viernes 27 — P0: progresión y niveles
 - [x] Crear MainMenu con récord, historia, créditos, confirmaciones, selección de nivel y Continuar. Verificados en Play Mode el regreso desde pausa, la restauración de checkpoint y la distinción entre bloqueo y escenario pendiente.
+- [x] Verificar el submenú de nivel y sus confirmaciones con un guardado aislado. Comprobados la primera ejecución, la cancelación, la restauración del checkpoint y sus entidades, el reinicio con puntuación de entrada desde el menú y la pausa, y la sustitución de un guardado al iniciar otro nivel simulado con SampleScene. Verificados el récord, los desbloqueos y los volúmenes entre sesiones. Capturas revisadas en [Recordings/Seleccion-de-nivel](../Recordings/Seleccion-de-nivel).
 - [x] Integrar el prefab de pausa con Esc, navegación, opciones y reinicio. Verificados la detención de física, entrada, obstáculos, proyectiles, oleadas y escudo, y el reinicio con recursos iniciales y puntuación de entrada al nivel.
 - [x] Verificar el avance, los 500 puntos por nivel, la puntuación acumulada y el cierre de partida al ganar. Las transiciones 2 y 3 se probaron temporalmente con SampleScene y quedan pendientes los escenarios definitivos.
 - [x] Revisar las capturas de menú principal, selección, pausa, opciones y victoria a 1920 × 1080 y 1280 × 800.

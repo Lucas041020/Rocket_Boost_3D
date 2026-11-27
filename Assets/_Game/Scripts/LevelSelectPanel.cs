@@ -15,6 +15,7 @@ public sealed class LevelSelectPanel : MonoBehaviour
     public event Action<int> LevelRequested;
     public event Action BackRequested;
     internal MenuPanel Panel => GetComponent<MenuPanel>();
+    internal Button GetLevelButton(int level) => levelButtons[level - 1];
 
     internal void Refresh()
     {

@@ -109,11 +109,11 @@ La puntuación se acumula entre niveles. Guardar la máxima puntuación de maner
 
 Guardar nivel, identificador estable del checkpoint (asociado a su posición de reaparición), vida, combustible, cargador, reserva y puntuación. Al morir, restaurar los recursos y el progreso del checkpoint, aplicar la penalización y reiniciar de forma coherente los desafíos posteriores. El checkpoint también permite continuar después de cerrar el juego. Si no hay checkpoint, reaparecer al inicio del nivel.
 
-- Nueva partida: reinicia la partida activa sin borrar el récord ni los niveles desbloqueados.
-- Continuar: carga el último estado guardado; deshabilitado si no existe una partida.
-- Selección de nivel: permite acceder a niveles desbloqueados; definir al implementar cómo inicia la puntuación de esa partida.
-- Guardar el máximo nivel desbloqueado de forma persistente.
-- Guardar también los volúmenes Master, Music y SFX.
+- Hay una sola partida activa. Iniciar una partida o reiniciar un nivel conserva el récord, el máximo nivel desbloqueado y los volúmenes Master, Music y SFX.
+- **Nueva partida** muestra la historia de Quino y la EX-01 antes del nivel 1, que comienza con cero puntos y los recursos iniciales. Si hay un guardado válido, solicita confirmación antes de sustituirlo. Cancelar o volver desde la historia conserva el guardado.
+- **Continuar** desde el menú principal carga el último guardado válido si su escenario está disponible.
+- **Selección de nivel** abre un submenú para cada nivel desbloqueado y disponible. Si el guardado corresponde a ese nivel, **Continuar** lo restaura directamente y **Reiniciar nivel** pide confirmar la pérdida del progreso del nivel. Reiniciar vuelve directamente al inicio con la puntuación de entrada y los recursos iniciales, y restablece checkpoints, enemigos, oleadas, puertas y recogibles.
+- En el submenú de un nivel sin guardado propio, **Continuar** queda deshabilitado y se ofrece **Iniciar nivel**. El nivel empieza con cero puntos y los recursos iniciales. Si hay un guardado de otro nivel, el aviso identifica cuál se sustituirá. Si se inicia el nivel 1 sin un guardado válido, se muestra la historia.
 
 Propuesta técnica: `PlayerPrefs` para valores simples y un estado pequeño de checkpoint; sin necesidad de sistema de guardado complejo. Comprobar cierre y reapertura de la build.
 
@@ -160,7 +160,7 @@ Estética futurista minimalista, legible, en español. Colores de HUD coherentes
 
 ### Menú principal
 
-Título, Nueva partida, Continuar, Selección de nivel, Opciones, Créditos, Salir y récord visible. Historia breve al inicio de una partida (texto, no cinemática).
+Título, Nueva partida, Continuar, Selección de nivel, Opciones, Créditos, Salir y récord visible. La historia se presenta como texto. El selector distingue el bloqueo por progresión de un escenario pendiente. El submenú muestra el nombre del nivel, Continuar, Reiniciar nivel o Iniciar nivel, y Volver al selector.
 
 ### HUD de partida
 

@@ -31,14 +31,23 @@ public static class GameProgress
         return true;
     }
 
-    public static bool TryContinue()
+    public static bool TryContinue() => TryContinue(expectedLevel: null);
+
+    internal static bool TryContinue(int? expectedLevel)
     {
         var saved = ReadActiveRun();
-        if (saved == null || !GameScenes.TryLoadLevel(saved.level))
+        if (saved == null || (expectedLevel.HasValue && saved.level != expectedLevel.Value) ||
+            !GameScenes.TryLoadLevel(saved.level))
             return false;
 
         localRetry = null;
         return true;
+    }
+
+    internal static bool TryRestartSavedLevel(int level)
+    {
+        var saved = ReadActiveRun();
+        return saved != null && saved.level == level && TryRestartLevel(level, saved.levelStartScore, canSave: true);
     }
 
     internal static bool TryRestartLevel(int level, long startingScore, bool canSave)

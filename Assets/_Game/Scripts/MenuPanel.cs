@@ -7,16 +7,17 @@ public sealed class MenuPanel : MonoBehaviour
 {
     [SerializeField] private Selectable initialSelection;
 
-    internal void Show()
+    internal void Show(Selectable preferredSelection = null)
     {
         gameObject.SetActive(true);
         if (!EventSystem.current)
             return;
 
         EventSystem.current.SetSelectedGameObject(null);
-        if (initialSelection && initialSelection.IsInteractable())
+        var selection = preferredSelection ? preferredSelection : initialSelection;
+        if (selection && selection.IsInteractable())
         {
-            initialSelection.Select();
+            selection.Select();
             return;
         }
 
