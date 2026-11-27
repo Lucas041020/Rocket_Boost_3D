@@ -29,7 +29,11 @@ Entrega: lunes 30/11/2026. Plan de producción propuesto el miércoles 25/11, po
 **Salida mínima:** primer nivel jugable con combate, recursos y victoria/derrota. No pasar a decorado complejo antes de cerrar la mecánica.
 
 ## Viernes 27 — P0: progresión y niveles
-- [ ] Crear menú, navegación, pausa y créditos básicos; implementar selección de nivel y continuar según GDD.
+- [x] Crear MainMenu con récord, historia, créditos, confirmaciones, selección de nivel y Continuar. Verificados en Play Mode el regreso desde pausa, la restauración de checkpoint y la distinción entre bloqueo y escenario pendiente.
+- [x] Integrar el prefab de pausa con Esc, navegación, opciones y reinicio. Verificados la detención de física, entrada, obstáculos, proyectiles, oleadas y escudo, y el reinicio con recursos iniciales y puntuación de entrada al nivel.
+- [x] Verificar el avance, los 500 puntos por nivel, la puntuación acumulada y el cierre de partida al ganar. Las transiciones 2 y 3 se probaron temporalmente con SampleScene y quedan pendientes los escenarios definitivos.
+- [x] Revisar las capturas de menú principal, selección, pausa, opciones y victoria a 1920 × 1080 y 1280 × 800.
+- [x] Generar y verificar el arranque de la build Windows de prueba con MainMenu como primera escena. La build registró cero errores y cuatro advertencias ya presentes en la build anterior.
 - [x] Integrar en SampleScene el escudo de cinco segundos, sus dos recogibles y el HUD. Comprobados en Play Mode el bloqueo de daño, el reinicio de duración, el tiempo de juego, los 25 puntos y la limpieza al morir, aterrizar en meta y restaurar un checkpoint.
 - [x] Vincular la puerta a la oleada de tres drones en SampleScene. Comprobados el contador de apariciones pendientes, el bloqueo físico hasta la apertura, el paso de la nave y la restauración de oleadas, puertas y recogibles sin repetir puntos ni eventos. La oleada se completó con nueve proyectiles reales del cargador inicial.
 - [ ] Construir los niveles 2 y 3 reutilizando prefabs, obstáculos y sistemas; un checkpoint y meta por nivel, victoria final.
@@ -44,7 +48,8 @@ Entrega: lunes 30/11/2026. Plan de producción propuesto el miércoles 25/11, po
 - [ ] Mejorar la estética del HUD manteniendo su distribución aprobada.
 - [ ] Incorporar los iconos definitivos.
 - [ ] Investigar la aparición magenta de la nave en las capturas automatizadas.
-- [ ] AudioMixer Master/Music/SFX y sliders persistentes; UI de opciones y mezcla.
+- [x] Integrar las opciones compartidas de volumen con porcentajes, valores predeterminados y persistencia comprobada entre sesiones de Play Mode.
+- [ ] Conectar el AudioMixer y enrutar música y efectos a Master, Music y SFX.
 - [ ] Iluminación y postprocesado por sector; revisar materiales y legibilidad. Completar audio secundario si hay margen.
 - [ ] Añadir feedback visual y sonoro al recibir daño y un parpadeo suave durante los 0,75 s de invulnerabilidad.
 - [ ] Ajustar controles, dificultad, suministro de recursos; probar la build completa.

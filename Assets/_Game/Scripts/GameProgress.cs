@@ -1,7 +1,6 @@
 using System;
 using System.Globalization;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 public static class GameProgress
 {
@@ -10,8 +9,6 @@ public static class GameProgress
     private const string UnlockedLevelKey = "RocketBoost.UnlockedLevel";
     private const string ActiveRunKey = "RocketBoost.ActiveRun";
 
-    // Add the remaining scene paths in level order as they enter the build.
-    private static readonly string[] LevelScenes = { "Assets/Scenes/SampleScene.unity" };
     private static RunSaveState localRetry;
 
     public static long BestScore =>
@@ -20,34 +17,37 @@ public static class GameProgress
     public static int HighestUnlockedLevel => Mathf.Clamp(PlayerPrefs.GetInt(UnlockedLevelKey, 1), 1, LastLevel);
     public static int? SavedLevel => ReadActiveRun()?.level;
     public static bool HasSavedGame => SavedLevel.HasValue;
+    public static bool CanContinue => SavedLevel is int level && GameScenes.IsLevelAvailable(level);
 
-    public static bool TryStartNewGame()
+    public static bool TryStartNewGame() => TryStartLevel(1);
+
+    public static bool TryStartLevel(int level)
     {
-        if (!TryLoadLevel(1))
+        if (level > HighestUnlockedLevel || !GameScenes.TryLoadLevel(level))
             return false;
 
         localRetry = null;
-        SaveRun(RunSaveState.AtLevelStart(1, 0));
+        SaveRun(RunSaveState.AtLevelStart(level, 0));
         return true;
     }
 
     public static bool TryContinue()
     {
         var saved = ReadActiveRun();
-        if (saved == null || !TryLoadLevel(saved.level))
+        if (saved == null || !GameScenes.TryLoadLevel(saved.level))
             return false;
 
         localRetry = null;
         return true;
     }
 
-    private static bool TryLoadLevel(int level)
+    internal static bool TryRestartLevel(int level, long startingScore, bool canSave)
     {
-        if (level < 1 || level > LevelScenes.Length)
+        if (!GameScenes.TryLoadLevel(level))
             return false;
 
-        string path = LevelScenes[level - 1];
-        return Application.CanStreamedLevelBeLoaded(path) && SceneManager.LoadSceneAsync(path) != null;
+        SaveRetry(RunSaveState.AtLevelStart(level, startingScore), canSave);
+        return true;
     }
 
     internal static RunSaveState GetLevelStart(int level, out bool canSave)

@@ -17,6 +17,11 @@ public sealed class ScoreManager : MonoBehaviour
     public long CurrentScore { get; private set; }
     public event Action<long> ScoreChanged;
     public event Action<Checkpoint> CheckpointReached;
+    public event Action LevelCompleted;
+
+    public bool CanAdvance =>
+        canSave && flow.CurrentState == LevelFlow.State.Victory && flow.LevelNumber < GameProgress.LastLevel &&
+        GameProgress.SavedLevel == flow.LevelNumber + 1 && GameScenes.IsLevelAvailable(flow.LevelNumber + 1);
 
     private LevelFlow flow;
     private HealthScript health;
@@ -103,6 +108,11 @@ public sealed class ScoreManager : MonoBehaviour
         SetScore(retryState.score);
     }
 
+    public bool TryRestartLevel() => retryState != null && flow.CurrentState == LevelFlow.State.Active &&
+        GameProgress.TryRestartLevel(flow.LevelNumber, retryState.levelStartScore, canSave);
+
+    public bool TryAdvance() => CanAdvance && GameProgress.TryContinue();
+
     internal void TryActivate(Checkpoint checkpoint)
     {
         if (!CanScore() || FindCheckpoint(checkpoint.Id) != checkpoint || activatedCheckpoints.Contains(checkpoint.Id) ||
@@ -162,6 +172,7 @@ public sealed class ScoreManager : MonoBehaviour
         {
             Award(VictoryPoints);
             GameProgress.CompleteLevel(flow.LevelNumber, CurrentScore, canSave);
+            LevelCompleted?.Invoke();
         }
     }
 

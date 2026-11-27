@@ -84,7 +84,7 @@ public class EnemySpawner : MonoBehaviour
 
     private void Update()
     {
-        if (!player || (levelFlow && levelFlow.CurrentState != LevelFlow.State.Active))
+        if (!player || (levelFlow && (levelFlow.IsPaused || levelFlow.CurrentState != LevelFlow.State.Active)))
             return;
 
         foreach (var group in spawnGroups)

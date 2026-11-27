@@ -1,7 +1,6 @@
 using System;
 using System.Collections;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 [DisallowMultipleComponent]
 [RequireComponent(typeof(HealthScript), typeof(PlayerController))]
@@ -21,6 +20,7 @@ public sealed class LevelFlow : MonoBehaviour
     private PlayerController playerController;
 
     public State CurrentState { get; private set; } = State.Active;
+    public bool IsPaused { get; private set; }
     public int LevelNumber => Mathf.Clamp(levelNumber, 1, GameProgress.LastLevel);
     public event Action<State> StateChanged;
 
@@ -38,6 +38,20 @@ public sealed class LevelFlow : MonoBehaviour
     private void OnDisable()
     {
         health.Died -= HandleDeath;
+        if (IsPaused && !GameScenes.IsLoading)
+            Time.timeScale = 1f;
+        IsPaused = false;
+    }
+
+    public bool TrySetPaused(bool paused)
+    {
+        if (CurrentState != State.Active || GameScenes.IsLoading || IsPaused == paused)
+            return false;
+
+        IsPaused = paused;
+        playerController.enabled = !paused;
+        Time.timeScale = paused ? 0f : 1f;
+        return true;
     }
 
     public bool TryWin()
@@ -71,6 +85,9 @@ public sealed class LevelFlow : MonoBehaviour
             return false;
 
         CurrentState = result;
+        if (IsPaused)
+            Time.timeScale = 1f;
+        IsPaused = false;
         playerController.enabled = false;
         StateChanged?.Invoke(CurrentState);
         return true;
@@ -79,6 +96,6 @@ public sealed class LevelFlow : MonoBehaviour
     private IEnumerator RestartAfterDefeat()
     {
         yield return new WaitForSecondsRealtime(restartDelay);
-        SceneManager.LoadSceneAsync(gameObject.scene.path);
+        GameScenes.TryLoad(gameObject.scene.path);
     }
 }
