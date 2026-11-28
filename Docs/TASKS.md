@@ -32,13 +32,16 @@ Entrega: lunes 30/11/2026. Plan de producción propuesto el miércoles 25/11, po
 - [x] Crear MainMenu con récord, historia, créditos, confirmaciones, selección de nivel y Continuar. Verificados en Play Mode el regreso desde pausa, la restauración de checkpoint y la distinción entre bloqueo y escenario pendiente.
 - [x] Verificar el submenú de nivel y sus confirmaciones con un guardado aislado. Comprobados la primera ejecución, la cancelación, la restauración del checkpoint y sus entidades, el reinicio con puntuación de entrada desde el menú y la pausa, y la sustitución de un guardado al iniciar otro nivel simulado con SampleScene. Verificados el récord, los desbloqueos y los volúmenes entre sesiones. Capturas revisadas en [Recordings/Seleccion-de-nivel](../Recordings/Seleccion-de-nivel).
 - [x] Integrar el prefab de pausa con Esc, navegación, opciones y reinicio. Verificados la detención de física, entrada, obstáculos, proyectiles, oleadas y escudo, y el reinicio con recursos iniciales y puntuación de entrada al nivel.
-- [x] Verificar el avance, los 500 puntos por nivel, la puntuación acumulada y el cierre de partida al ganar. Las transiciones 2 y 3 se probaron temporalmente con SampleScene y quedan pendientes los escenarios definitivos.
+- [x] Verificar en Play Mode el avance entre las tres escenas definitivas, los 500 puntos por nivel, la puntuación acumulada, los recursos iniciales de cada sector y el cierre de la partida al ganar.
 - [x] Revisar las capturas de menú principal, selección, pausa, opciones y victoria a 1920 × 1080 y 1280 × 800.
 - [x] Generar y verificar el arranque de la build Windows de prueba con MainMenu como primera escena. La build registró cero errores y cuatro advertencias ya presentes en la build anterior.
 - [x] Integrar en SampleScene el escudo de cinco segundos, sus dos recogibles y el HUD. Comprobados en Play Mode el bloqueo de daño, el reinicio de duración, el tiempo de juego, los 25 puntos y la limpieza al morir, aterrizar en meta y restaurar un checkpoint.
 - [x] Vincular la puerta a la oleada de tres drones en SampleScene. Comprobados el contador de apariciones pendientes, el bloqueo físico hasta la apertura, el paso de la nave y la restauración de oleadas, puertas y recogibles sin repetir puntos ni eventos. La oleada se completó con nueve proyectiles reales del cargador inicial.
-- [ ] Construir los niveles 2 y 3 reutilizando prefabs, obstáculos y sistemas; un checkpoint y meta por nivel, victoria final.
-- [ ] Validar la transición entre las tres escenas y persistencia básica en build.
+- [x] Construir Research Outpost, Industrial Sector y Extraction Point con los prefabs y sistemas existentes. Cada escena tiene un checkpoint y una meta. El combate del primer sector es opcional y las puertas obligatorias de los otros dos están vinculadas a oleadas distintas.
+- [x] Completar la campaña desde MainMenu en Play Mode con entradas de vuelo y aterrizajes físicos. Comprobados el recorrido sin combatir en Research Outpost, el reinicio desde pausa, la reaparición desde un checkpoint y la selección directa de un nivel desbloqueado. La primera pasada asistió los combates.
+- [x] Continuar desde el checkpoint de Extraction Point con la primera oleada y su puerta completadas y la segunda pendiente. En una prueba focalizada desde posiciones de tiro controladas, destruir los cuatro drones finales con doce impactos de proyectiles y verificar el bloqueo, la apertura, el paso con propulsión, el aterrizaje y el regreso al menú. Victoria, puntuación y récord de 3.800 en el perfil aislado.
+- [x] Revisar las capturas a 1920 × 1080 desde la cámara de juego de las salidas, los obstáculos, los checkpoints, las arenas, las puertas, las metas y la victoria. [Capturas de campaña](../Recordings/Campaign)
+- [x] Generar y arrancar la build Windows de campaña en un perfil aislado. Verificados MainMenu como primera escena, los tres sectores en orden y la exclusión de SampleScene. El informe de `Builds/CampaignQA/build-report.txt` registra cero errores y tres advertencias preexistentes de shaders. El recorrido completo y la persistencia entre procesos Windows quedan para la prueba manual.
 **Salida mínima:** tres niveles completables. Si hay retraso, acortar recorridos y reducir número de enemigos, no eliminar requisitos.
 
 ## Sábado 28 — P0: audio, arte, cierre funcional
@@ -48,8 +51,10 @@ Entrega: lunes 30/11/2026. Plan de producción propuesto el miércoles 25/11, po
 - [ ] Integrar recursos esenciales, iconos y música/FX seleccionados; registrar licencias y archivos realmente usados en `Docs/ASSETS.md`.
 - [ ] Mejorar la estética del HUD manteniendo su distribución aprobada.
 - [ ] Incorporar los iconos definitivos.
-- [ ] Investigar la aparición magenta de la nave en las capturas automatizadas.
+- [x] Identificar y corregir el magenta de la nave. Tres ranuras vacías en dos renderizadores se rellenaron con materiales URP propios en las tres escenas de campaña. La sonda Windows reprodujo el magenta de SampleScene y confirmó la corrección en Research Outpost. [Antes](../Recordings/Campaign/Windows-Muestra.png) · [después](../Recordings/Campaign/Windows-Campana.png)
 - [x] Integrar las opciones compartidas de volumen con porcentajes, valores predeterminados y persistencia comprobada entre sesiones de Play Mode.
+- [x] Integrar la pantalla completa sin bordes en las opciones compartidas. La build temporal de Windows arrancó a 1920 × 1080, cambió a ventana de 1280 × 720, mantuvo la elección al reabrirse y volvió a pantalla completa desde la pausa y con **Restaurar valores**. En Play Mode se revisaron las opciones y el HUD a 1920 × 1080 y 1366 × 768. [Capturas de los ajustes](../Recordings/Ajustes-Pantalla)
+- [x] Ajustar los drones de campaña a 12 unidades de detección y 16 de persecución. En Play Mode se verificaron la detección, el retorno, la orientación, el daño por contacto y la contención del collider en las cuatro arenas. También se comprobó que el pool reutiliza el dron con los límites de la segunda oleada de Extraction Point.
 - [ ] Conectar el AudioMixer y enrutar música y efectos a Master, Music y SFX.
 - [ ] Iluminación y postprocesado por sector; revisar materiales y legibilidad. Completar audio secundario si hay margen.
 - [ ] Añadir feedback visual y sonoro al recibir daño y un parpadeo suave durante los 0,75 s de invulnerabilidad.

@@ -250,8 +250,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FlyingEnemy
   data: {fileID: 11400000, guid: 91b76ab0bfc9f194cbd3a9a3fba36890, type: 2}
-  detectionRange: 5
-  loseRange: 7
+  detectionRange: 12
+  loseRange: 16
   moveSpeed: 2
   floatingHeight: 1
   floatingDuration: 1

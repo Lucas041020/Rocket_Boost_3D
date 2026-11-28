@@ -15,7 +15,6 @@ internal static class VolumeSettings
     {
         for (int channel = 0; channel < Defaults.Length; channel++)
             Set(channel, Defaults[channel]);
-        PlayerPrefs.Save();
     }
 
     internal static void Apply(AudioMixer mixer)

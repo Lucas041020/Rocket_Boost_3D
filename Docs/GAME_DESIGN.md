@@ -28,15 +28,15 @@ La EX-01 es el personaje jugable, equipada con propulsores, armamento ligero y p
 
 El jugador despega, controla la inclinación y la inercia de la nave, evita obstáculos, combate drones, recoge recursos, activa checkpoints y aterriza para avanzar. Los modelos son tridimensionales, pero las mecánicas se restringen al plano de juego.
 
-| Acción | Control inicial propuesto |
+| Acción | Control |
 |---|---|
 | Propulsión en la dirección de la nave | Espacio |
 | Rotación | A / D |
-| Disparar | F |
+| Disparar | Botón izquierdo del ratón |
 | Recargar desde la reserva | R |
 | Pausar / reanudar | Esc |
 
-Conservar los bindings de clase cuando sean adecuados. Los controles exactos y su sensación deben comprobarse en Play Mode antes de cerrar su configuración. La nave utiliza Rigidbody, Input System y la cámara Cinemachine existentes.
+La nave conserva los controles de clase y utiliza el Rigidbody, Input System y la cámara Cinemachine existentes.
 
 ### Recursos
 
@@ -65,6 +65,8 @@ Aterrizar en la meta de un nivel permite avanzar. Aterrizar al final del nivel 3
 
 Reutilizar los modelos de drones, `EnemyData`, `EnemySpawner`, `FlyingEnemy` y `ObjectPool` existentes; completar sus comportamientos, colisiones, daño y reinicio de estado. Las oleadas se activan según el avance del jugador en X. Priorizar una variante funcional antes de añadir variantes visuales o de estadísticas. El ataque puede resolverse con daño por contacto controlado; los proyectiles enemigos no son imprescindibles (propuesta de simplificación).
 
+El dron de campaña detecta a la nave a 12 unidades en XY y mantiene la persecución hasta 16 unidades. Al perderla, regresa a su punto de aparición. En las cuatro oleadas, reutiliza el rectángulo seguro de aparición para mantener su collider dentro de la arena al perseguir. Conserva 30 HP, 15 puntos de daño por contacto y 2 unidades por segundo de velocidad.
+
 Reutilizar obstáculos móviles, giratorios y escalables. La dificultad se incrementa mediante su combinación y colocación, sin necesidad de crear muchos tipos nuevos.
 
 ### Funcionalidad adicional 1: escudo temporal
@@ -81,9 +83,19 @@ Cada nivel dispone de plataforma inicial, tramo de obstáculos, recursos, un che
 
 | Nivel | Ambientación | Dificultad / duración orientativa | Contenido |
 |---|---|---|---|
-| 1 — Research Outpost | Instalación científica abandonada, exterior rocoso | Baja / 3 min | Tutorial breve, primeros obstáculos, drones y recursos, checkpoint y aterrizaje |
-| 2 — Industrial Sector | Complejo industrial, maquinaria y pasillos | Media / 4 min | Obstáculos combinados, espacios abiertos de combate, oleadas, puerta de seguridad y checkpoint |
-| 3 — Extraction Point | Fortaleza alienígena y plataforma de evacuación | Alta / 5 min | Combinación de mecánicas, oleadas, escudo, última puerta, checkpoint y aterrizaje final |
+| 1 — Research Outpost | Instalación científica abandonada, exterior rocoso | Baja / 3 min | Tutorial de controles, dos obstáculos móviles, suministros, checkpoint, tres drones opcionales y aterrizaje |
+| 2 — Industrial Sector | Complejo industrial, maquinaria y pasillos | Media / 4 min | Obstáculos móviles, giratorios y escalables, zona de suministros, checkpoint, cuatro drones, una puerta y aterrizaje |
+| 3 — Extraction Point | Fortaleza alienígena y plataforma de evacuación | Alta / 5 min | Obstáculos combinados, tres drones y primera puerta, suministros y checkpoint, cuatro drones y segunda puerta, y evacuación |
+
+Las metas están en X = 145, 158 y 179 respectivamente. Los recorridos discurren en XY dentro de un corredor de unos 16 m de altura, con más espacio libre alrededor de las arenas. Las oleadas arrancan al cruzar su umbral en X y los drones aparecen separados de la geometría. Las puertas obligatorias cubren la altura de paso hasta que se completa su propia oleada. El checkpoint de Extraction Point guarda la primera oleada completada y su puerta abierta, antes de la segunda arena.
+
+| Sector | Vida | Combustible | Munición | Escudo |
+|---|---:|---:|---:|---:|
+| Research Outpost | 2 | 3 | 2 | 0 |
+| Industrial Sector | 3 | 4 | 3 | 1 |
+| Extraction Point | 3 | 5 | 3 | 2 |
+
+La build de campaña comienza en MainMenu y registra las tres escenas del sector en ese orden. SampleScene queda disponible en el Editor como referencia de pruebas.
 
 Paletas de referencia (no obligan a crear materiales nuevos para todos los elementos):
 
@@ -109,7 +121,7 @@ La puntuación se acumula entre niveles. Guardar la máxima puntuación de maner
 
 Guardar nivel, identificador estable del checkpoint (asociado a su posición de reaparición), vida, combustible, cargador, reserva y puntuación. Al morir, restaurar los recursos y el progreso del checkpoint, aplicar la penalización y reiniciar de forma coherente los desafíos posteriores. El checkpoint también permite continuar después de cerrar el juego. Si no hay checkpoint, reaparecer al inicio del nivel.
 
-- Hay una sola partida activa. Iniciar una partida o reiniciar un nivel conserva el récord, el máximo nivel desbloqueado y los volúmenes Master, Music y SFX.
+- Hay una sola partida activa. Iniciar una partida o reiniciar un nivel conserva el récord, el máximo nivel desbloqueado y las preferencias de volumen y pantalla.
 - **Nueva partida** muestra la historia de Quino y la EX-01 antes del nivel 1, que comienza con cero puntos y los recursos iniciales. Si hay un guardado válido, solicita confirmación antes de sustituirlo. Cancelar o volver desde la historia conserva el guardado.
 - **Continuar** desde el menú principal carga el último guardado válido si su escenario está disponible.
 - **Selección de nivel** abre un submenú para cada nivel desbloqueado y disponible. Si el guardado corresponde a ese nivel, **Continuar** lo restaura directamente y **Reiniciar nivel** pide confirmar la pérdida del progreso del nivel. Reiniciar vuelve directamente al inicio con la puntuación de entrada y los recursos iniciales, y restablece checkpoints, enemigos, oleadas, puertas y recogibles.
@@ -180,6 +192,8 @@ La barra de munición representa únicamente los proyectiles restantes en el car
 Esc abre y cierra la pausa. Reanudar, Opciones, Reiniciar nivel y Volver al menú. Pausar el juego y la actividad de enemigos/obstáculos; asegurar que la UI sigue respondiendo. Restaurar el tiempo de juego al cambiar de escena.
 
 Opciones: tres sliders de volumen (general, música, efectos), valores visibles y botón de restablecimiento. Valores de referencia: 100 %, 70 %, 85 % respectivamente (ajustables).
+
+En Windows el modo predeterminado es pantalla completa sin bordes a la resolución del monitor. La casilla compartida **Pantalla completa** cambia el modo al momento desde el menú principal o la pausa y guarda la elección en `PlayerPrefs` con la clave `RocketBoost.Display.Fullscreen`. El modo ventana abre una ventana redimensionable de hasta 1280 × 720 y la ajusta al espacio de trabajo disponible. **Restaurar valores** recupera la pantalla completa y los tres volúmenes predeterminados. Se desactivó el atajo Alt+Enter de Unity para que la casilla y la preferencia guardada reflejen el mismo modo.
 
 Créditos: autoría, fuentes y licencias. Victoria final: confirmación de escape, puntuación y opción de volver al menú.
 

@@ -18,6 +18,8 @@ public class EnemySpawner : MonoBehaviour
         public bool useCombatArea;
         [Tooltip("XY rectangle in world units, offset from the spawn point.")]
         public Rect combatArea = new(-6f, -6f, 18f, 12f);
+        [Tooltip("Activate on crossing the area's X range at any height. Spawns still use the XY rectangle.")]
+        public bool activateAcrossHeight;
         [Min(0f)] public float minimumPlayerDistance = 4f;
         public LayerMask spawnBlockingLayers = ~0;
         [Range(1, 64)] public int spawnAttempts = 12;
@@ -51,6 +53,19 @@ public class EnemySpawner : MonoBehaviour
             SpawnedCount = DestroyedCount;
             HasStarted = started || DestroyedCount > 0;
             IsCompleted = DestroyedCount == PlannedCount;
+        }
+
+        internal bool ShouldStart(Vector3 position)
+        {
+            if (!useCombatArea)
+                return position.x >= startX;
+            if (!spawnPoint)
+                return false;
+
+            Rect area = WorldCombatArea;
+            return activateAcrossHeight
+                ? position.x >= area.xMin && position.x < area.xMax
+                : area.Contains(position);
         }
     }
 
@@ -90,11 +105,7 @@ public class EnemySpawner : MonoBehaviour
         foreach (var group in spawnGroups)
         {
             if (!group.HasStarted)
-            {
-                group.HasStarted = group.useCombatArea
-                    ? group.spawnPoint && group.WorldCombatArea.Contains((Vector2)player.position)
-                    : player.position.x >= group.startX;
-            }
+                group.HasStarted = group.ShouldStart(player.position);
 
             if (!group.HasStarted || group.IsCompleted || Time.time < group.NextSpawnTime ||
                 group.ActiveCount + group.DestroyedCount >= group.PlannedCount)
@@ -116,8 +127,8 @@ public class EnemySpawner : MonoBehaviour
 
         var spawned = group.enemyPool.GetObjectFromPool(candidate =>
             candidate.TryGetComponent(out FlyingEnemy enemy) &&
-            TryGetSpawnPosition(group, candidate, out var position) &&
-            enemy.PrepareSpawn(position, player));
+            TryGetSpawnPosition(group, candidate, out var position, out var movementArea) &&
+            enemy.PrepareSpawn(position, player, movementArea));
 
         if (!spawned || !spawned.activeInHierarchy)
             return false;
@@ -131,8 +142,9 @@ public class EnemySpawner : MonoBehaviour
         return true;
     }
 
-    private bool TryGetSpawnPosition(SpawnGroup group, GameObject candidate, out Vector3 position)
+    private bool TryGetSpawnPosition(SpawnGroup group, GameObject candidate, out Vector3 position, out Rect? movementArea)
     {
+        movementArea = null;
         if (!group.useCombatArea)
         {
             int slot = group.SpawnedCount % group.PlannedCount;
@@ -162,6 +174,8 @@ public class EnemySpawner : MonoBehaviour
         if (maxX < minX || maxY < minY)
             return false;
 
+        // Reuse the spawn limits so the entire collider stays inside the arena during pursuit.
+        movementArea = Rect.MinMaxRect(minX, minY, maxX, maxY);
         int attempts = Mathf.Clamp(group.spawnAttempts, 1, 64);
         float minimumDistanceSquared = group.minimumPlayerDistance * group.minimumPlayerDistance;
         Vector3 playerPosition = player.position;

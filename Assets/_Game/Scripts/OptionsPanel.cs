@@ -9,6 +9,7 @@ public sealed class OptionsPanel : MonoBehaviour
 {
     [SerializeField] private Slider[] sliders;
     [SerializeField] private TMP_Text[] percentages;
+    [SerializeField] private UnityEngine.UI.Toggle fullscreenToggle;
     [SerializeField, Tooltip("Optional mixer with MasterVolume, MusicVolume and SfxVolume exposed.")]
     private AudioMixer mixer;
 
@@ -24,6 +25,8 @@ public sealed class OptionsPanel : MonoBehaviour
             int channel = i;
             sliders[i].onValueChanged.AddListener(value => SetVolume(channel, Mathf.RoundToInt(value)));
         }
+        if (fullscreenToggle)
+            fullscreenToggle.onValueChanged.AddListener(DisplaySettings.SetFullscreen);
     }
 
     private void OnEnable() => Refresh();
@@ -35,6 +38,7 @@ public sealed class OptionsPanel : MonoBehaviour
     public void RestoreDefaults()
     {
         VolumeSettings.RestoreDefaults();
+        DisplaySettings.SetFullscreen(DisplaySettings.DefaultFullscreen);
         changed = false;
         Refresh();
         ApplySavedVolumes();
@@ -54,6 +58,9 @@ public sealed class OptionsPanel : MonoBehaviour
 
     private void Refresh()
     {
+        if (fullscreenToggle)
+            fullscreenToggle.SetIsOnWithoutNotify(DisplaySettings.Fullscreen);
+
         for (int channel = 0; channel < sliders.Length; channel++)
         {
             int value = VolumeSettings.Read(channel);

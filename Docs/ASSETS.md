@@ -4,8 +4,13 @@
 
 - Publicado por Autarca.
 - Se usa `Assets/Autarca/AlienShipsPack/Prefabs/AlienFighterGreen.prefab`, versión 1.0 del paquete.
-- El modelo y el material originales se referencian desde `Assets/_Game/Prefabs/GreenDrone.prefab`. La variante añade la IA, la vida y la detección de contactos para la oleada de prueba.
+- El modelo y el material originales se referencian desde `Assets/_Game/Prefabs/GreenDrone.prefab`. La variante añade la IA, la vida y la detección de contactos para las oleadas de prueba y de campaña.
 - Fuente y licencia en la [ficha de Alien Ships Pack](https://assetstore.unity.com/packages/3d/vehicles/space/alien-ships-pack-131137) y [EULA estándar de Unity Asset Store](https://unity.com/legal/as-terms).
+
+## Modelos de clase reutilizados en la campaña
+
+- Las escenas reutilizan la EX-01, módulos de aterrizaje y roca del directorio local `Assets/Sci-Fi-Assets`. La procedencia exacta, la autoría y el permiso de redistribución de estos archivos siguen pendientes de confirmar con la documentación original del material de clase.
+- `EX01_Amber.mat` y `EX01_Viewport.mat` son materiales URP propios en `Assets/_Game/Materials/Campaign`. Las tres escenas los asignan a los huecos de material de `Fighter_02_Thruster` y `Fighter_04_Detail_1_Blue`, respectivamente. Los modelos originales conservan su configuración.
 
 ## HUD de recursos y recogibles
 

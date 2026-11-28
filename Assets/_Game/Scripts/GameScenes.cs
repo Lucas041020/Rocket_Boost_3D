@@ -7,7 +7,7 @@ public static class GameScenes
 
     private static readonly (string name, string path)[] Levels =
     {
-        ("Research Outpost", "Assets/Scenes/SampleScene.unity"),
+        ("Research Outpost", "Assets/_Game/Scenes/ResearchOutpost.unity"),
         ("Industrial Sector", "Assets/_Game/Scenes/IndustrialSector.unity"),
         ("Extraction Point", "Assets/_Game/Scenes/ExtractionPoint.unity")
     };

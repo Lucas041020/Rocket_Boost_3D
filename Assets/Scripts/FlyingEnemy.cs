@@ -7,8 +7,8 @@ public class FlyingEnemy : MonoBehaviour
     [SerializeField] private EnemyData data;
 
     [Header("Detection Settings")]
-    [SerializeField, Min(0f)] private float detectionRange = 5f;
-    [SerializeField, Min(0f)] private float loseRange = 7f;
+    [SerializeField, Min(0f)] private float detectionRange = 12f;
+    [SerializeField, Min(0f)] private float loseRange = 16f;
 
     [Header("Movement Settings")]
     [SerializeField, Min(0.01f)] private float moveSpeed = 2f;
@@ -28,6 +28,7 @@ public class FlyingEnemy : MonoBehaviour
     private HealthScript health;
     private Transform player;
     private Vector3 origin;
+    private Rect? movementArea;
     private EnemyState state;
     private float idleTime;
     private float visualYaw;
@@ -47,7 +48,7 @@ public class FlyingEnemy : MonoBehaviour
         health = GetComponent<HealthScript>();
     }
 
-    public bool PrepareSpawn(Vector3 position, Transform target)
+    public bool PrepareSpawn(Vector3 position, Transform target, Rect? area = null)
     {
         if (gameObject.activeSelf || !data || !target)
             return false;
@@ -56,6 +57,7 @@ public class FlyingEnemy : MonoBehaviour
         if (!body || !health)
             return false;
 
+        movementArea = area;
         ResetSpawn(position, target);
         return true;
     }
@@ -90,6 +92,7 @@ public class FlyingEnemy : MonoBehaviour
             health.Died -= HandleDeath;
 
         player = null;
+        movementArea = null;
         state = EnemyState.Idle;
         idleTime = 0f;
         ResetFacing();
@@ -109,6 +112,11 @@ public class FlyingEnemy : MonoBehaviour
         if (player && (target - position).sqrMagnitude <= range * range)
         {
             state = EnemyState.Chasing;
+            if (movementArea is Rect area)
+            {
+                target.x = Mathf.Clamp(target.x, area.xMin, area.xMax);
+                target.y = Mathf.Clamp(target.y, area.yMin, area.yMax);
+            }
             body.MovePosition(Vector3.MoveTowards(position, target, moveSpeed * Time.fixedDeltaTime));
             return;
         }
@@ -128,7 +136,10 @@ public class FlyingEnemy : MonoBehaviour
 
         idleTime = Mathf.Repeat(idleTime + Time.fixedDeltaTime, floatingDuration * 2f);
         float height = floatingHeight * (1f - Mathf.Cos(Mathf.PI * idleTime / floatingDuration)) * 0.5f;
-        body.MovePosition(origin + Vector3.up * height);
+        var idlePosition = origin + Vector3.up * height;
+        if (movementArea is Rect bounds)
+            idlePosition.y = Mathf.Min(idlePosition.y, bounds.yMax);
+        body.MovePosition(idlePosition);
     }
 
     private void LateUpdate()
