@@ -645,6 +645,7 @@ GameObject:
   - component: {fileID: 235644858}
   - component: {fileID: 235644859}
   - component: {fileID: 235644860}
+  - component: {fileID: 235644861}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -904,7 +905,7 @@ AudioSource:
   m_GameObject: {fileID: 235644847}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: -6192710380737693670, guid: 50f31655a02505643824333b9015ceab, type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 0
@@ -1091,6 +1092,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerShield
   duration: 5
   effect: {fileID: 2118977120}
+--- !u!114 &235644861
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 235644847}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 022a876920574164787adbcf11f6baaa, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerDamageFeedback
 --- !u!1 &261881289
 GameObject:
   m_ObjectHideFlags: 0
@@ -15714,6 +15727,7 @@ MonoBehaviour:
       y: -7.87
       width: 19
       height: 13
+    activateAcrossHeight: 0
     minimumPlayerDistance: 4
     spawnBlockingLayers:
       serializedVersion: 2

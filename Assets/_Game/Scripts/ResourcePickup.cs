@@ -82,6 +82,8 @@ public sealed class ResourcePickup : MonoBehaviour
 
         try
         {
+            if (resource != ResourceType.Shield)
+                GameAudio.PlayGameplay(GameAudio.Cue.Pickup);
             Collected?.Invoke(this, restored);
         }
         finally

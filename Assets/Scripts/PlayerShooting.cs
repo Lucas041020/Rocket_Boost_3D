@@ -56,6 +56,7 @@ public class PlayerShooting : MonoBehaviour
         lastShotTime = Time.time;
         CurrentAmmo--;
         NotifyAmmoChanged();
+        GameAudio.PlayGameplay(GameAudio.Cue.Shot);
     }
 
     private bool PrepareBullet(GameObject bullet)

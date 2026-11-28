@@ -85,6 +85,7 @@ public sealed class SecurityDoor : MonoBehaviour
 
         SetUnlocked(true);
         opening = true;
+        GameAudio.PlayGameplay(GameAudio.Cue.Door);
     }
 
     private void ApplyWaveState(EnemySpawner.SpawnGroup wave)

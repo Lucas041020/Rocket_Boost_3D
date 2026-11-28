@@ -23,6 +23,7 @@ public sealed class LevelFlow : MonoBehaviour
     public bool IsPaused { get; private set; }
     public int LevelNumber => Mathf.Clamp(levelNumber, 1, GameProgress.LastLevel);
     public event Action<State> StateChanged;
+    internal event Action PositionRestored;
 
     private void Awake()
     {
@@ -50,6 +51,7 @@ public sealed class LevelFlow : MonoBehaviour
 
         IsPaused = paused;
         playerController.enabled = !paused;
+        GameAudio.SetGameplayPaused(paused);
         Time.timeScale = paused ? 0f : 1f;
         return true;
     }
@@ -71,6 +73,7 @@ public sealed class LevelFlow : MonoBehaviour
             body.angularVelocity = Vector3.zero;
         }
         Physics.SyncTransforms();
+        PositionRestored?.Invoke();
     }
 
     private void HandleDeath()

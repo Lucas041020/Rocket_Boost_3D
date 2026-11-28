@@ -48,16 +48,16 @@ Entrega: lunes 30/11/2026. Plan de producción propuesto el miércoles 25/11, po
 - [x] Crear el prefab base de power-up y sus variantes propias de vida, combustible y munición con primitivas y materiales URP. Verificadas sus siluetas y colores desde la cámara de juego.
 - [x] Crear la baliza original con primitivas y materiales URP. Verificados desde la cámara sus estados inactivo y activo y comprobada la reaparición en la plataforma.
 - [x] Crear el prefab original de la puerta con primitivas, dos paneles y señalización roja y verde. Autoría registrada en `Docs/ASSETS.md`. Capturas del recogible, el escudo activo con HUD y ambos estados de la puerta revisadas desde la cámara de juego en [Recordings/Escudo-Puerta](../Recordings/Escudo-Puerta).
-- [ ] Integrar recursos esenciales, iconos y música/FX seleccionados; registrar licencias y archivos realmente usados en `Docs/ASSETS.md`.
+- [x] Integrar los siete efectos y las dos pistas de música seleccionadas y registrar sus fuentes y licencias en `Docs/ASSETS.md`. Verificados en Play Mode los eventos de disparo, daño, recogida, checkpoint, escudo, puerta, interfaz, propulsión, explosión y aterrizaje.
 - [ ] Mejorar la estética del HUD manteniendo su distribución aprobada.
 - [ ] Incorporar los iconos definitivos.
 - [x] Identificar y corregir el magenta de la nave. Tres ranuras vacías en dos renderizadores se rellenaron con materiales URP propios en las tres escenas de campaña. La sonda Windows reprodujo el magenta de SampleScene y confirmó la corrección en Research Outpost. [Antes](../Recordings/Campaign/Windows-Muestra.png) · [después](../Recordings/Campaign/Windows-Campana.png)
 - [x] Integrar las opciones compartidas de volumen con porcentajes, valores predeterminados y persistencia comprobada entre sesiones de Play Mode.
 - [x] Integrar la pantalla completa sin bordes en las opciones compartidas. La build temporal de Windows arrancó a 1920 × 1080, cambió a ventana de 1280 × 720, mantuvo la elección al reabrirse y volvió a pantalla completa desde la pausa y con **Restaurar valores**. En Play Mode se revisaron las opciones y el HUD a 1920 × 1080 y 1366 × 768. [Capturas de los ajustes](../Recordings/Ajustes-Pantalla)
 - [x] Ajustar los drones de campaña a 12 unidades de detección y 16 de persecución. En Play Mode se verificaron la detección, el retorno, la orientación, el daño por contacto y la contención del collider en las cuatro arenas. También se comprobó que el pool reutiliza el dron con los límites de la segunda oleada de Extraction Point.
-- [ ] Conectar el AudioMixer y enrutar música y efectos a Master, Music y SFX.
+- [x] Conectar el AudioMixer a las opciones del menú y de pausa. Verificados Master, Music y SFX por separado, el silencio a 0 % en la salida de audio, los valores 100/70/85 % tras restaurar y la aplicación de la preferencia al reiniciar Play Mode. Una fuente mantiene la pista de partida entre sectores y durante la pausa, mientras se detienen los efectos de juego.
 - [ ] Iluminación y postprocesado por sector; revisar materiales y legibilidad. Completar audio secundario si hay margen.
-- [ ] Añadir feedback visual y sonoro al recibir daño y un parpadeo suave durante los 0,75 s de invulnerabilidad.
+- [x] Añadir sonido y destello rojo al daño efectivo y un parpadeo suave durante los 0,75 s de invulnerabilidad. Verificados el bloqueo por escudo, la protección entre impactos y la limpieza al expirar, morir, ganar y restaurar la posición del checkpoint. [Capturas desde la cámara de juego](../Recordings/Audio-y-Dano)
 - [ ] Ajustar controles, dificultad, suministro de recursos; probar la build completa.
 **Salida mínima:** todos los requisitos funcionales del profesor. Congelar nuevas funcionalidades al terminar el día.
 

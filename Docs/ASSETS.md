@@ -19,3 +19,16 @@
 - La baliza de checkpoint es un recurso propio construido con primitivas y materiales URP. Su plataforma, mástil y bandera están en `Assets/_Game/Prefabs/Checkpoint.prefab`.
 - `PickupShield.prefab`, `ShieldRing.prefab` y `SecurityDoor.prefab` son recursos originales de Rocket Boost: Escape Protocol. Se crearon con primitivas incorporadas de Unity y materiales URP propios, en `Assets/_Game/Prefabs` y `Assets/_Game/Materials`.
 
+## Música y efectos
+
+Los nueve OGG nuevos del juego están en `Assets/_Game/Audio` bajo [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/).
+
+| Uso | Archivos | Autor y fuente |
+|---|---|---|
+| Disparo, daño, escudo y puerta | `laserSmall_000.ogg`, `impactMetal_000.ogg`, `forceField_000.ogg`, `doorOpen_000.ogg` | Kenney, [Sci-fi Sounds](https://kenney.nl/assets/sci-fi-sounds) |
+| Recogida, checkpoint e interfaz | `glass_001.ogg`, `confirmation_001.ogg`, `click_001.ogg` | Kenney, [Interface Sounds](https://kenney.nl/assets/interface-sounds) |
+| Música de menú | `ObservingTheStar.ogg` | yd, [Another space background track](https://opengameart.org/content/another-space-background-track) |
+| Música común de partida | `space_dungeon_bpm100.ogg` | MintoDog, [Space Dungeon](https://opengameart.org/content/space-dungeon) |
+
+La propulsión, la explosión de la nave y el aterrizaje siguen usando los tres OGG de clase existentes en `Assets/Audio`. Su autoría y licencia requieren la documentación original del proyecto de clase antes de redistribuirlos.
+

@@ -42,6 +42,7 @@ public sealed class PlayerShield : MonoBehaviour
         expiresAt = Time.timeAsDouble + duration;
         if (effect)
             effect.SetActive(true);
+        GameAudio.PlayGameplay(GameAudio.Cue.Shield);
         return true;
     }
 

@@ -24,8 +24,9 @@ internal static class VolumeSettings
 
         for (int channel = 0; channel < MixerParameters.Length; channel++)
         {
-            float linearVolume = Read(channel) * 0.01f;
-            mixer.SetFloat(MixerParameters[channel], 20f * Mathf.Log10(Mathf.Max(0.0001f, linearVolume)));
+            int percent = Read(channel);
+            float decibels = percent == 0 ? -80f : 20f * Mathf.Log10(percent * 0.01f);
+            mixer.SetFloat(MixerParameters[channel], decibels);
         }
     }
 }

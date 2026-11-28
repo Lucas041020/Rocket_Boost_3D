@@ -1,7 +1,6 @@
 using System;
 using TMPro;
 using UnityEngine;
-using UnityEngine.Audio;
 using UnityEngine.UI;
 
 [RequireComponent(typeof(MenuPanel))]
@@ -10,8 +9,6 @@ public sealed class OptionsPanel : MonoBehaviour
     [SerializeField] private Slider[] sliders;
     [SerializeField] private TMP_Text[] percentages;
     [SerializeField] private UnityEngine.UI.Toggle fullscreenToggle;
-    [SerializeField, Tooltip("Optional mixer with MasterVolume, MusicVolume and SfxVolume exposed.")]
-    private AudioMixer mixer;
 
     private bool changed;
 
@@ -46,7 +43,7 @@ public sealed class OptionsPanel : MonoBehaviour
 
     public void RequestBack() => BackRequested?.Invoke();
 
-    internal void ApplySavedVolumes() => VolumeSettings.Apply(mixer);
+    internal void ApplySavedVolumes() => GameAudio.ApplyVolumes();
 
     private void SetVolume(int channel, int percent)
     {

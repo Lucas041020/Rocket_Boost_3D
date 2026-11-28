@@ -138,6 +138,7 @@ public sealed class ScoreManager : MonoBehaviour
             GameProgress.SaveRun(retryState);
 
         checkpoint.SetActivated();
+        GameAudio.PlayGameplay(GameAudio.Cue.Checkpoint);
         CheckpointReached?.Invoke(checkpoint);
     }
 

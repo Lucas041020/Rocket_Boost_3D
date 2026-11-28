@@ -6525,6 +6525,7 @@ GameObject:
   - component: {fileID: 1797386699}
   - component: {fileID: 1797386698}
   - component: {fileID: 1797386697}
+  - component: {fileID: 1797386704}
   m_Layer: 0
   m_Name: MainMenu
   m_TagString: Untagged
@@ -6688,6 +6689,14 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
+--- !u!81 &1797386704
+AudioListener:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1797386696}
+  m_Enabled: 1
 --- !u!1 &1830519837
 GameObject:
   m_ObjectHideFlags: 0

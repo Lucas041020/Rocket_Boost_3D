@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 [RequireComponent(typeof(HealthScript), typeof(LevelFlow), typeof(AudioSource))]
@@ -20,6 +21,8 @@ public class CollisionManager : MonoBehaviour
     private PlayerShield shield;
     private AudioSource audioSource;
     private float nextDamageTime;
+
+    public event Action<float> DamageReceived;
 
     private void Awake()
     {
@@ -62,12 +65,19 @@ public class CollisionManager : MonoBehaviour
             return false;
 
         nextDamageTime = Time.time + damageCooldown;
+        float previousHealth = health.CurrentHealth;
         health.ReduceHealth(damage);
+        if (health.CurrentHealth >= previousHealth)
+            return false;
+
+        GameAudio.PlayGameplay(GameAudio.Cue.Damage);
+        DamageReceived?.Invoke(damageCooldown);
         return true;
     }
 
     private void PlayEndEffects(LevelFlow.State state)
     {
+        GameAudio.StopGameplay();
         bool victory = state == LevelFlow.State.Victory;
         AudioClip clip = victory ? landingAudioClip : explosionAudioClip;
         ParticleSystem particles = victory ? landingParticleSystem : explosionParticleSystem;
