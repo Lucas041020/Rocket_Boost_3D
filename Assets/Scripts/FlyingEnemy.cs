@@ -6,7 +6,7 @@ public class FlyingEnemy : MonoBehaviour
 {
     [SerializeField] private EnemyData data;
 
-    [Header("Detection Settings")]
+    [Header("Detection Settings (drones without a combat area)")]
     [SerializeField, Min(0f)] private float detectionRange = 12f;
     [SerializeField, Min(0f)] private float loseRange = 16f;
 
@@ -21,14 +21,19 @@ public class FlyingEnemy : MonoBehaviour
     [SerializeField] private float initialYaw = 90f;
 
     private const float HorizontalFacingDeadZone = 0.08f;
+    private const float ArenaReentryMargin = 0.25f;
 
     private enum EnemyState { Idle, Chasing, Returning }
 
     private Rigidbody body;
     private HealthScript health;
     private Transform player;
+    private Rigidbody playerBody;
+    private Vector3 playerCenterOffset;
     private Vector3 origin;
     private Rect? movementArea;
+    private Rect? combatArea;
+    private bool waitingForReentry;
     private EnemyState state;
     private float idleTime;
     private float visualYaw;
@@ -48,7 +53,7 @@ public class FlyingEnemy : MonoBehaviour
         health = GetComponent<HealthScript>();
     }
 
-    public bool PrepareSpawn(Vector3 position, Transform target, Rect? area = null)
+    public bool PrepareSpawn(Vector3 position, Transform target, Rect? movementBounds = null, Rect? combatBounds = null)
     {
         if (gameObject.activeSelf || !data || !target)
             return false;
@@ -57,7 +62,8 @@ public class FlyingEnemy : MonoBehaviour
         if (!body || !health)
             return false;
 
-        movementArea = area;
+        movementArea = movementBounds;
+        combatArea = combatBounds;
         ResetSpawn(position, target);
         return true;
     }
@@ -70,6 +76,10 @@ public class FlyingEnemy : MonoBehaviour
         origin = position;
         transform.position = position;
         player = target;
+        playerBody = target ? target.GetComponent<Rigidbody>() : null;
+        var targetHull = target ? target.GetComponent<BoxCollider>() : null;
+        playerCenterOffset = targetHull ? Vector3.Scale(targetHull.center, target.lossyScale) : Vector3.zero;
+        waitingForReentry = false;
         state = EnemyState.Idle;
         idleTime = 0f;
         health.ResetHealth(data.health);
@@ -92,7 +102,11 @@ public class FlyingEnemy : MonoBehaviour
             health.Died -= HandleDeath;
 
         player = null;
+        playerBody = null;
+        playerCenterOffset = Vector3.zero;
         movementArea = null;
+        combatArea = null;
+        waitingForReentry = false;
         state = EnemyState.Idle;
         idleTime = 0f;
         ResetFacing();
@@ -106,10 +120,11 @@ public class FlyingEnemy : MonoBehaviour
 
         Vector3 position = body.position;
         Vector3 target = player ? player.position : origin;
+        if (playerBody)
+            target = playerBody.position;
         target.z = origin.z;
 
-        float range = state == EnemyState.Chasing ? Mathf.Max(detectionRange, loseRange) : detectionRange;
-        if (player && (target - position).sqrMagnitude <= range * range)
+        if (player && CanChasePlayer(position, target))
         {
             state = EnemyState.Chasing;
             if (movementArea is Rect area)
@@ -140,6 +155,34 @@ public class FlyingEnemy : MonoBehaviour
         if (movementArea is Rect bounds)
             idlePosition.y = Mathf.Min(idlePosition.y, bounds.yMax);
         body.MovePosition(idlePosition);
+    }
+
+    private bool CanChasePlayer(Vector3 dronePosition, Vector3 playerPosition)
+    {
+        if (combatArea is not Rect area)
+        {
+            float range = state == EnemyState.Chasing ? Mathf.Max(detectionRange, loseRange) : detectionRange;
+            return (playerPosition - dronePosition).sqrMagnitude <= range * range;
+        }
+
+        Quaternion rotation = playerBody ? playerBody.rotation : player.rotation;
+        Vector2 target = playerPosition + rotation * playerCenterOffset;
+        if (!area.Contains(target))
+        {
+            waitingForReentry = true;
+            return false;
+        }
+
+        if (waitingForReentry)
+        {
+            // Release immediately on exit, but require a small step inside to re-engage.
+            float marginX = Mathf.Min(ArenaReentryMargin, area.width * 0.25f);
+            float marginY = Mathf.Min(ArenaReentryMargin, area.height * 0.25f);
+            waitingForReentry = target.x < area.xMin + marginX || target.x > area.xMax - marginX ||
+                target.y < area.yMin + marginY || target.y > area.yMax - marginY;
+        }
+
+        return !waitingForReentry;
     }
 
     private void LateUpdate()

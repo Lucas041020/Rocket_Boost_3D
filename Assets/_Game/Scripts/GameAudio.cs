@@ -8,6 +8,8 @@ public sealed class GameAudio : MonoBehaviour
 {
     internal enum Cue { Shot, Damage, Pickup, Checkpoint, Shield, Door }
 
+    private const float DamageGain = 1.25f;
+
     [SerializeField] private AudioMixer mixer;
     [SerializeField] private AudioSource music;
     [SerializeField] private AudioSource gameplay;
@@ -75,7 +77,7 @@ public sealed class GameAudio : MonoBehaviour
 
         AudioClip clip = instance.gameplayClips[(int)cue];
         if (clip)
-            instance.gameplay.PlayOneShot(clip);
+            instance.gameplay.PlayOneShot(clip, cue == Cue.Damage ? DamageGain : 1f);
     }
 
     internal static void SetGameplayPaused(bool paused)

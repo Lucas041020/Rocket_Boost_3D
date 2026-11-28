@@ -6,9 +6,13 @@ using UnityEngine;
 public sealed class PlayerDamageFeedback : MonoBehaviour
 {
     private const float FlashDuration = 0.13f;
+    private const float FlashStrength = 0.92f;
+    private const float PulseStrength = 0.68f;
     private static readonly int BaseColor = Shader.PropertyToID("_BaseColor");
     private static readonly int ColorProperty = Shader.PropertyToID("_Color");
     private static readonly Color HitColor = new(1f, 0.08f, 0.045f);
+
+    [SerializeField] private DamageCameraShake cameraShake;
 
     private readonly List<Surface> surfaces = new();
     private CollisionManager damage;
@@ -61,16 +65,18 @@ public sealed class PlayerDamageFeedback : MonoBehaviour
 
     private void ShowHit(float protectionDuration)
     {
+        Clear();
+        if (cameraShake)
+            cameraShake.Play();
         if (flow.CurrentState != LevelFlow.State.Active)
             return;
 
-        Clear();
         foreach (var surface in surfaces)
             surface.Capture();
         startedAt = Time.time;
         duration = protectionDuration;
         active = true;
-        Tint(0.86f);
+        Tint(FlashStrength);
     }
 
     private void Update()
@@ -87,13 +93,13 @@ public sealed class PlayerDamageFeedback : MonoBehaviour
 
         if (elapsed < FlashDuration)
         {
-            Tint(Mathf.Lerp(0.86f, 0.25f, elapsed / FlashDuration));
+            Tint(Mathf.Lerp(FlashStrength, PulseStrength, elapsed / FlashDuration));
             return;
         }
 
         float progress = (elapsed - FlashDuration) / (duration - FlashDuration);
-        float pulse = 0.5f + 0.5f * Mathf.Cos(progress * (4f * Mathf.PI));
-        Tint(0.26f * pulse * (1f - progress));
+        float pulse = 0.5f + 0.5f * Mathf.Cos(progress * (5f * Mathf.PI));
+        Tint(PulseStrength * pulse * Mathf.Lerp(1f, 0.75f, progress));
     }
 
     private void Tint(float strength)
@@ -106,6 +112,8 @@ public sealed class PlayerDamageFeedback : MonoBehaviour
 
     private void Clear()
     {
+        if (cameraShake)
+            cameraShake.Clear();
         if (!active)
             return;
 

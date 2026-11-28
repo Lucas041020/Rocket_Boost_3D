@@ -14,7 +14,7 @@ public class CollisionManager : MonoBehaviour
 
     [Header("Obstacle Damage")]
     [SerializeField, Min(1)] private int obstacleDamage = 25;
-    [SerializeField, Min(0.02f)] private float damageCooldown = 0.75f;
+    [SerializeField, Min(0.02f)] private float damageCooldown = 1f;
 
     private HealthScript health;
     private LevelFlow levelFlow;

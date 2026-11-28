@@ -16,10 +16,13 @@ public class EnemySpawner : MonoBehaviour
 
         [Header("Combat Area")]
         public bool useCombatArea;
-        [Tooltip("XY rectangle in world units, offset from the spawn point.")]
+        [InspectorName("Spawn Area")]
+        [Tooltip("XY spawn rectangle in world units, offset from the spawn point. It also defines the sides and top of the combat area.")]
         public Rect combatArea = new(-6f, -6f, 18f, 12f);
         [Tooltip("Activate on crossing the area's X range at any height. Spawns still use the XY rectangle.")]
         public bool activateAcrossHeight;
+        [Tooltip("Floor of this arena. Allows pursuit below the spawn area while keeping the drone above the floor.")]
+        public Collider pursuitFloor;
         [Min(0f)] public float minimumPlayerDistance = 4f;
         public LayerMask spawnBlockingLayers = ~0;
         [Range(1, 64)] public int spawnAttempts = 12;
@@ -29,12 +32,25 @@ public class EnemySpawner : MonoBehaviour
         private string saveId;
         public string SaveId => saveId;
 
-        public Rect WorldCombatArea
+        public Rect WorldSpawnArea
         {
             get
             {
                 var offset = spawnPoint ? (Vector2)spawnPoint.position : Vector2.zero;
                 return new Rect(offset + combatArea.position, combatArea.size);
+            }
+        }
+
+        internal bool HasPursuitFloor => pursuitFloor && pursuitFloor.enabled && pursuitFloor.gameObject.activeInHierarchy;
+
+        public Rect WorldCombatArea
+        {
+            get
+            {
+                Rect area = WorldSpawnArea;
+                if (HasPursuitFloor)
+                    area.yMin = Mathf.Min(area.yMax, pursuitFloor.bounds.max.y);
+                return area;
             }
         }
 
@@ -62,13 +78,14 @@ public class EnemySpawner : MonoBehaviour
             if (!spawnPoint)
                 return false;
 
-            Rect area = WorldCombatArea;
+            Rect area = WorldSpawnArea;
             return activateAcrossHeight
                 ? position.x >= area.xMin && position.x < area.xMax
                 : area.Contains(position);
         }
     }
 
+    private const float FloorClearance = 0.08f;
     [SerializeField] private List<SpawnGroup> spawnGroups = new();
 
     private readonly Dictionary<FlyingEnemy, SpawnGroup> activeEnemies = new();
@@ -125,10 +142,11 @@ public class EnemySpawner : MonoBehaviour
         if (group.useCombatArea)
             Physics.SyncTransforms();
 
+        Rect? combatArea = group.useCombatArea ? group.WorldCombatArea : null;
         var spawned = group.enemyPool.GetObjectFromPool(candidate =>
             candidate.TryGetComponent(out FlyingEnemy enemy) &&
-            TryGetSpawnPosition(group, candidate, out var position, out var movementArea) &&
-            enemy.PrepareSpawn(position, player, movementArea));
+            TryGetSpawnPosition(group, candidate, combatArea, out var position, out var movementArea) &&
+            enemy.PrepareSpawn(position, player, movementArea, combatArea));
 
         if (!spawned || !spawned.activeInHierarchy)
             return false;
@@ -142,10 +160,11 @@ public class EnemySpawner : MonoBehaviour
         return true;
     }
 
-    private bool TryGetSpawnPosition(SpawnGroup group, GameObject candidate, out Vector3 position, out Rect? movementArea)
+    private bool TryGetSpawnPosition(SpawnGroup group, GameObject candidate, Rect? combatArea,
+        out Vector3 position, out Rect? movementArea)
     {
         movementArea = null;
-        if (!group.useCombatArea)
+        if (combatArea is not Rect arena)
         {
             int slot = group.SpawnedCount % group.PlannedCount;
             position = group.spawnPoint.position + (Vector3)(group.spawnSpacing * slot);
@@ -166,7 +185,7 @@ public class EnemySpawner : MonoBehaviour
         Vector3 axisZ = rotation * Vector3.forward * half.z;
         float extentX = Mathf.Abs(axisX.x) + Mathf.Abs(axisY.x) + Mathf.Abs(axisZ.x);
         float extentY = Mathf.Abs(axisX.y) + Mathf.Abs(axisY.y) + Mathf.Abs(axisZ.y);
-        Rect area = group.WorldCombatArea;
+        Rect area = group.WorldSpawnArea;
         float minX = area.xMin + extentX - offset.x;
         float maxX = area.xMax - extentX - offset.x;
         float minY = area.yMin + extentY - offset.y;
@@ -174,8 +193,10 @@ public class EnemySpawner : MonoBehaviour
         if (maxX < minX || maxY < minY)
             return false;
 
-        // Reuse the spawn limits so the entire collider stays inside the arena during pursuit.
-        movementArea = Rect.MinMaxRect(minX, minY, maxX, maxY);
+        // Spawning stays in the original rectangle while pursuit can reach the arena floor.
+        float clearance = group.HasPursuitFloor ? FloorClearance : 0f;
+        float pursuitMinY = Mathf.Min(maxY, arena.yMin + clearance + extentY - offset.y);
+        movementArea = Rect.MinMaxRect(minX, pursuitMinY, maxX, maxY);
         int attempts = Mathf.Clamp(group.spawnAttempts, 1, 64);
         float minimumDistanceSquared = group.minimumPlayerDistance * group.minimumPlayerDistance;
         Vector3 playerPosition = player.position;
@@ -217,16 +238,29 @@ public class EnemySpawner : MonoBehaviour
 
     private void OnDrawGizmosSelected()
     {
-        Gizmos.color = Color.cyan;
         foreach (var group in spawnGroups)
         {
             if (!group.useCombatArea || !group.spawnPoint)
                 continue;
 
-            var area = group.WorldCombatArea;
-            Gizmos.DrawWireCube(new Vector3(area.center.x, area.center.y, group.spawnPoint.position.z),
-                new Vector3(area.width, area.height, 0.08f));
+            Rect spawnArea = group.WorldSpawnArea;
+            Rect combatArea = group.WorldCombatArea;
+            float depth = group.spawnPoint.position.z;
+            if (spawnArea != combatArea)
+                DrawArenaGizmo(spawnArea, depth, Color.cyan, "Aparición");
+            DrawArenaGizmo(combatArea, depth, Color.yellow,
+                spawnArea == combatArea ? "Combate y aparición" : "Combate");
         }
+    }
+
+    private static void DrawArenaGizmo(Rect area, float depth, Color color, string label)
+    {
+        Gizmos.color = color;
+        Gizmos.DrawWireCube(new Vector3(area.center.x, area.center.y, depth),
+            new Vector3(area.width, area.height, 0.08f));
+#if UNITY_EDITOR
+        UnityEditor.Handles.Label(new Vector3(area.xMin + 0.25f, area.yMin + 0.25f, depth), label);
+#endif
     }
 
     private void OnEnemyDied(FlyingEnemy enemy)

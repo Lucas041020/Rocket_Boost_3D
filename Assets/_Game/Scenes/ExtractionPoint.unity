@@ -473,7 +473,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
+    rgba: 4292725738
   m_fontColor: {r: 0.91764706, g: 0.79607844, b: 0.8666667, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -486,7 +486,7 @@ MonoBehaviour:
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: 0
+  m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
   m_faceColor:
     serializedVersion: 2
@@ -1301,7 +1301,7 @@ Rigidbody:
   m_ImplicitTensor: 1
   m_UseGravity: 1
   m_IsKinematic: 0
-  m_Interpolate: 0
+  m_Interpolate: 1
   m_Constraints: 120
   m_CollisionDetection: 0
 --- !u!114 &235644852
@@ -1321,7 +1321,7 @@ MonoBehaviour:
   explosionParticleSystem: {fileID: 1413708791}
   landingParticleSystem: {fileID: 1728761256}
   obstacleDamage: 25
-  damageCooldown: 0.75
+  damageCooldown: 1
 --- !u!82 &235644853
 AudioSource:
   m_ObjectHideFlags: 0
@@ -1528,8 +1528,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 022a876920574164787adbcf11f6baaa, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerDamageFeedback
+  cameraShake: {fileID: 673279484}
 --- !u!1 &242079274
 GameObject:
   m_ObjectHideFlags: 0
@@ -5976,6 +5977,7 @@ GameObject:
   - component: {fileID: 673279482}
   - component: {fileID: 673279481}
   - component: {fileID: 673279483}
+  - component: {fileID: 673279484}
   m_Layer: 0
   m_Name: CinemachineCamera
   m_TagString: Untagged
@@ -6072,6 +6074,20 @@ MonoBehaviour:
     Time: 0
     Smoothing: 0
     IgnoreY: 0
+--- !u!114 &673279484
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 673279480}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb2522a35fa50a44b8c437089217d9e1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DamageCameraShake
+  amplitude: 1
+  duration: 0.2
 --- !u!1 &707946405
 GameObject:
   m_ObjectHideFlags: 0
@@ -10513,7 +10529,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
+    rgba: 4292725738
   m_fontColor: {r: 0.91764706, g: 0.79607844, b: 0.8666667, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -10526,7 +10542,7 @@ MonoBehaviour:
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: 0
+  m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
   m_faceColor:
     serializedVersion: 2
@@ -11883,7 +11899,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
+    rgba: 4292725738
   m_fontColor: {r: 0.91764706, g: 0.79607844, b: 0.8666667, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -11896,7 +11912,7 @@ MonoBehaviour:
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: 0
+  m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
   m_faceColor:
     serializedVersion: 2
@@ -21190,6 +21206,7 @@ MonoBehaviour:
       width: 28
       height: 8.4
     activateAcrossHeight: 1
+    pursuitFloor: {fileID: 1140021918}
     minimumPlayerDistance: 4.2
     spawnBlockingLayers:
       serializedVersion: 2
@@ -21211,6 +21228,7 @@ MonoBehaviour:
       width: 29
       height: 8.4
     activateAcrossHeight: 1
+    pursuitFloor: {fileID: 1140021918}
     minimumPlayerDistance: 4.2
     spawnBlockingLayers:
       serializedVersion: 2
@@ -21824,7 +21842,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
+    rgba: 4292725738
   m_fontColor: {r: 0.91764706, g: 0.79607844, b: 0.8666667, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -21837,7 +21855,7 @@ MonoBehaviour:
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: 0
+  m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
   m_faceColor:
     serializedVersion: 2

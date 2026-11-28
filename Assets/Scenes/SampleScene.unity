@@ -895,7 +895,7 @@ MonoBehaviour:
   explosionParticleSystem: {fileID: 1413708791}
   landingParticleSystem: {fileID: 1728761256}
   obstacleDamage: 25
-  damageCooldown: 0.75
+  damageCooldown: 1
 --- !u!82 &235644853
 AudioSource:
   m_ObjectHideFlags: 0
@@ -1104,6 +1104,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 022a876920574164787adbcf11f6baaa, type: 3}
   m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerDamageFeedback
+  cameraShake: {fileID: 673279484}
 --- !u!1 &261881289
 GameObject:
   m_ObjectHideFlags: 0
@@ -4420,6 +4421,7 @@ GameObject:
   - component: {fileID: 673279482}
   - component: {fileID: 673279481}
   - component: {fileID: 673279483}
+  - component: {fileID: 673279484}
   m_Layer: 0
   m_Name: CinemachineCamera
   m_TagString: Untagged
@@ -4516,6 +4518,20 @@ MonoBehaviour:
     Time: 0
     Smoothing: 0
     IgnoreY: 0
+--- !u!114 &673279484
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 673279480}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb2522a35fa50a44b8c437089217d9e1, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::DamageCameraShake
+  amplitude: 0.1
+  duration: 0.2
 --- !u!1 &694880233
 GameObject:
   m_ObjectHideFlags: 0
@@ -15728,6 +15744,7 @@ MonoBehaviour:
       width: 19
       height: 13
     activateAcrossHeight: 0
+    pursuitFloor: {fileID: 0}
     minimumPlayerDistance: 4
     spawnBlockingLayers:
       serializedVersion: 2

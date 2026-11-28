@@ -65,7 +65,9 @@ Aterrizar en la meta de un nivel permite avanzar. Aterrizar al final del nivel 3
 
 Reutilizar los modelos de drones, `EnemyData`, `EnemySpawner`, `FlyingEnemy` y `ObjectPool` existentes; completar sus comportamientos, colisiones, daño y reinicio de estado. Las oleadas se activan según el avance del jugador en X. Priorizar una variante funcional antes de añadir variantes visuales o de estadísticas. El ataque puede resolverse con daño por contacto controlado; los proyectiles enemigos no son imprescindibles (propuesta de simplificación).
 
-El dron de campaña detecta a la nave a 12 unidades en XY y mantiene la persecución hasta 16 unidades. Al perderla, regresa a su punto de aparición. En las cuatro oleadas, reutiliza el rectángulo seguro de aparición para mantener su collider dentro de la arena al perseguir. Conserva 30 HP, 15 puntos de daño por contacto y 2 unidades por segundo de velocidad.
+Todos los drones activos de un área de combate persiguen a la nave en XY cuando el centro de su collider está dentro del área, a cualquier distancia. Si la nave sale, cada dron vuelve orientado hacia su punto de aparición y recupera su orientación inicial al llegar. La persecución se reanuda cuando la nave entra al menos 0,25 unidades hacia el interior. Salir o volver a entrar conserva la vida del dron y el progreso de la oleada. Los rangos de detección y persecución del Inspector se aplican a las configuraciones de drones sin área de combate.
+
+El rectángulo de aparición define los lados y el techo del área de combate. Cuando hay un suelo asignado, el área de combate baja hasta ese suelo y permite perseguir a la nave apoyada en él. El collider del dron permanece confinado y conserva su margen respecto al suelo. Al seleccionar el generador en Unity, los Gizmos muestran el área de aparición en cian y el área de combate en amarillo. El dron conserva 30 HP, 15 puntos de daño por contacto y 2 unidades por segundo de velocidad.
 
 Reutilizar obstáculos móviles, giratorios y escalables. La dificultad se incrementa mediante su combinación y colocación, sin necesidad de crear muchos tipos nuevos.
 
