@@ -1,0 +1,52 @@
+.palette-panel {
+    padding: 8px;
+}
+
+.palette {
+    align-self: center;
+    margin: 8px 0;
+    flex-shrink: 0;
+}
+
+.palette-image, .outline {
+    position: absolute;
+}
+
+.palette-image {
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+}
+
+.outline {
+    border-width: 2px;
+    border-color: white;
+    background-color: rgba(0, 0, 0, 0.18);
+}
+
+.details {
+    white-space: normal;
+    margin: 4px 2px;
+}
+
+.presets {
+    margin: 6px 0;
+}
+
+.button-row {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.preset {
+    width: 23px;
+    height: 20px;
+    flex-shrink: 0;
+    padding: 0;
+}
+
+.preset-label {
+    min-width: 110px;
+}

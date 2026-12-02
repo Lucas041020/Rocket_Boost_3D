@@ -1,0 +1,34 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+    <Style src="PaletteEditorWindow.uss" />
+    <ui:ScrollView class="palette-panel">
+        <ui:HelpBox name="status" message-type="Info" />
+        <ui:VisualElement name="palette-controls">
+            <ui:DropdownField name="slot" label="Ranura de material" />
+            <ui:Label name="texture-name" class="details" />
+            <ui:Toggle name="pick" label="Elegir superficie en Scene" />
+            <ui:VisualElement name="palette" class="palette">
+                <ui:Image name="image" class="palette-image" picking-mode="Ignore" />
+                <ui:VisualElement name="outline" class="outline" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:Label name="region" class="details" />
+            <ui:VisualElement name="edit-controls">
+                <uie:ColorField name="original" label="Color original" />
+                <uie:ColorField name="replacement" label="Reemplazo" />
+                <ui:TextField name="hex" label="Hexadecimal" is-delayed="true" />
+                <ui:VisualElement name="presets" class="presets" />
+                <ui:VisualElement name="emission-controls">
+                    <ui:Toggle name="emissive" label="Región emisiva" />
+                    <uie:ColorField name="emission-color" label="Color de emisión" />
+                    <ui:FloatField name="intensity" label="Intensidad HDR" is-delayed="true" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement class="button-row">
+                <ui:Button name="undo" text="Deshacer edición" />
+                <ui:Button name="cancel" text="Cancelar vista previa" />
+            </ui:VisualElement>
+            <ui:TextField name="asset-name" label="Nombre de la copia" />
+            <ui:Button name="save" text="Crear y aplicar material" />
+        </ui:VisualElement>
+        <ui:Button name="locate" text="Localizar material generado" />
+    </ui:ScrollView>
+</ui:UXML>
