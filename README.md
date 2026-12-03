@@ -97,7 +97,6 @@ Alien Ships Pack es de **Autarca** y Skybox Sampler es de **The_KnightShift**. L
 
 ## Limitaciones conocidas
 
-- Si la nave queda por debajo y fuera del suelo del escenario, no hay recuperación automática. Abre la pausa con `Esc` para reiniciar el nivel.
 - La entrega está preparada y validada para Windows de 64 bits. Los demás pendientes aceptados se documentan en la [auditoría técnica](Docs/TECHNICAL_AUDIT.md).
 
 Consulta el [documento de diseño](Docs/GAME_DESIGN.md) y el [registro de tareas](Docs/TASKS.md) para más detalles.
