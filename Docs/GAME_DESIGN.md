@@ -1,7 +1,7 @@
 # Rocket Boost: Escape Protocol
 
 **Game Design Document (GDD) · v1.0**  
-**Proyecto:** Rocket_Boost_3D · **Entrega:** lunes 30 de noviembre de 2026  
+**Proyecto:** Rocket_Boost_3D · **Entrega:** jueves 3 de diciembre de 2026\
 **Motor:** Unity 6000.6.3f1 · **Destino:** PC (Windows como primera opción)
 
 Este documento recoge el diseño acordado. Los valores de equilibrio son iniciales y ajustables en el Inspector. Las propuestas técnicas y los detalles todavía no verificados se identifican expresamente. El objetivo es entregar un juego pequeño y completo y aprender a desarrollar con IA, reutilizando el proyecto de clase.

@@ -185,13 +185,13 @@ namespace RocketBoost.Editor
 
         public void Preview(Material material) => SetMaps(material, BaseMap, emission);
 
-        public Material Save(Material from, string folder, string name)
+        public Material Save(Material from, string materialFolder, string textureFolder, string name)
         {
-            string materialPath = AssetDatabase.GenerateUniqueAssetPath($"{folder}/{name}.mat");
+            string materialPath = AssetDatabase.GenerateUniqueAssetPath($"{materialFolder}/{name}.mat");
             string stem = Path.GetFileNameWithoutExtension(materialPath);
-            string basePath = AssetDatabase.GenerateUniqueAssetPath($"{folder}/{stem}_BaseMap.png");
+            string basePath = AssetDatabase.GenerateUniqueAssetPath($"{textureFolder}/{stem}_BaseMap.png");
             string emissionPath = HasEmission
-                ? AssetDatabase.GenerateUniqueAssetPath($"{folder}/{stem}_Emission.exr")
+                ? AssetDatabase.GenerateUniqueAssetPath($"{textureFolder}/{stem}_Emission.exr")
                 : null;
             var material = new Material(from) { name = stem };
             try

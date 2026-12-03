@@ -23,6 +23,23 @@
 /[Uu]ser[Ss]ettings/
 *.log
 
+# Local editor backups and credentials
+*.bak
+*.backup
+*.swp
+*~
+.env
+.env.*
+!.env.example
+!.env.template
+/.aws/
+*.key
+*.pem
+*.pfx
+*.p12
+*.jks
+*.keystore
+
 # By default unity supports Blender asset imports, *.blend1 blender files do not need to be commited to version control.
 *.blend1
 *.blend1.meta

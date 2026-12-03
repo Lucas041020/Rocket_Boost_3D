@@ -1,6 +1,6 @@
 # TASKS.md — Rocket Boost: Escape Protocol
 
-Entrega: lunes 30/11/2026. Plan de producción propuesto el miércoles 25/11, por la tarde. Ajustar a horas disponibles. No marcar una funcionalidad como terminada únicamente porque exista código. GDD: `Docs/GAME_DESIGN.md`.
+Entrega el jueves 03/12/2026 a las 08:00. El plan de producción original se propuso el miércoles 25/11. El diseño y los criterios del proyecto se recogen en el [GDD](GAME_DESIGN.md).
 
 ## Estado inicial
 - [x] Auditoría estática de GitHub y auditoría local de solo lectura (24/11).
@@ -65,13 +65,20 @@ Entrega: lunes 30/11/2026. Plan de producción propuesto el miércoles 25/11, po
 **Salida mínima:** todos los requisitos funcionales del profesor. Congelar nuevas funcionalidades al terminar el día.
 
 ## Domingo 29 — P0: entrega y evidencias
-- [ ] Probar build Windows fuera del Editor, desde menú hasta victoria; repetir muerte, continuar y cierre/reapertura para récord, máximo nivel, checkpoint y volumen.
-- [ ] Corregir solo errores relevantes; revisar licencias de assets de clase y permiso de distribución de fuentes.
-- [ ] Completar README, controles, autoría, requisitos y acceso del profesor al repositorio; publicar build en Itch.io.
+- [x] Probar la campaña completa en Windows Release fuera del Editor. El usuario comunicó que llegó a la victoria. Su confirmación no desglosa pruebas de guardado y reapertura de esta build.
+- [x] Cerrar los P0 de auditoría según confirmación del usuario. El cierre registra su confirmación y mantiene el registro de licencias de los recursos.
+- [x] Preparar el [README](../README.md) con los controles, requisitos y guía de juego.
+- [ ] Completar el nombre de autoría y el acceso del profesor al repositorio. Publicar la build en Itch.io.
 - [ ] Grabar gameplay y clips de funcionalidades; preparar Canva (historia, controles, tres niveles, power-ups, oleadas, escudo/puerta, guardado, pausa, mixer y créditos).
 **Salida mínima:** build descargable, README, enlaces y presentación listos.
 
-## Lunes 30 — Entrega
+## Jueves 3 de diciembre — Auditoría y entrega
+- [x] Verificar un punto de recuperación y reorganizar los recursos y scripts del proyecto en `_Game`. Comparados los 373 GUID y los `.meta` antes y después. Se conserva SampleScene en `Scenes/Tests`.
+- [x] Auditar escenas, prefabs, materiales y dependencias. Corregida una ranura vacía en Industrial Sector e incorporados créditos de las fuentes verificadas. Puestas a prueba las cuatro oleadas, puertas, checkpoint, selección, recursos, pausa, opciones y victoria en Play Mode con posiciones asistidas. [Auditoría técnica](TECHNICAL_AUDIT.md)
+- [x] Generar una candidata Windows Release con las cuatro escenas de campaña. Arranque del ejecutable verificado a 1920 × 1080 sin bordes, con 0 errores y 4 advertencias de build. Ubicación local `Builds/ReleaseCandidate-20261203`.
+- [x] Probar el comportamiento fuera del mapa. La caída continúa sin recuperación automática en los tres niveles cuando se coloca la nave por debajo y fuera del suelo.
+- [x] Registrar la validación manual comunicada por el usuario y el cierre de P0. Se aceptan los pendientes P1 y P2 del [informe técnico](TECHNICAL_AUDIT.md).
+- [x] Empaquetar la Release validada en `Builds/RocketBoost_EscapeProtocol_Windows.zip`. Verificados los 212 archivos contra la carpeta de la build, el CRC y las cuatro escenas.
 - [ ] Comprobar enlaces GitHub, Itch.io y Canva, permisos de acceso y descarga en otro entorno si es posible. Entregar con margen.
 
 ## Criterio de cierre de una tarea

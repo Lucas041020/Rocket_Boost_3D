@@ -15,7 +15,9 @@ namespace RocketBoost.Editor
     {
         private const string EditorFolder = "Assets/_Game/Editor";
         private const string MaterialFolder = "Assets/_Game/Materials";
-        private const string OutputFolder = MaterialFolder + "/Palettes";
+        private const string TextureFolder = "Assets/_Game/Textures";
+        private const string MaterialOutput = MaterialFolder + "/Palettes";
+        private const string TextureOutput = TextureFolder + "/Palettes";
         private const string UndoLabel = "Aplicar material de paleta";
 
         private static readonly (string name, string[] colors)[] LevelPresets =
@@ -543,9 +545,13 @@ namespace RocketBoost.Editor
 
             try
             {
-                if (!AssetDatabase.IsValidFolder(OutputFolder))
+                if (!AssetDatabase.IsValidFolder(MaterialOutput))
                     AssetDatabase.CreateFolder(MaterialFolder, "Palettes");
-                generated = palette.Save(source, OutputFolder, name);
+                if (!AssetDatabase.IsValidFolder(TextureFolder))
+                    AssetDatabase.CreateFolder("Assets/_Game", "Textures");
+                if (!AssetDatabase.IsValidFolder(TextureOutput))
+                    AssetDatabase.CreateFolder(TextureFolder, "Palettes");
+                generated = palette.Save(source, MaterialOutput, TextureOutput, name);
                 ApplyMaterial(targets, source, generated);
                 RefreshSelection();
                 SetStatus($"Material creado y aplicado en {targets.Length} Mesh Renderer. Puedes reutilizarlo desde Project.");

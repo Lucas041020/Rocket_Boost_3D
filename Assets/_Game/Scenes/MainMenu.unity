@@ -3688,7 +3688,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Alien Ships Pack \xB7 Autarca\nLicencia est\xE1ndar de Unity Asset Store (EULA).\n\nLiberation Sans \xB7 avisos de copyright de Google y Red Hat\nSIL Open Font License 1.1."
+  m_text: "Alien Ships Pack \xB7 Autarca (EULA de Unity Asset Store)\nSkybox Sampler \xB7 The_KnightShift (EULA de Unity Asset Store)\nEfectos \xB7 Kenney (CC0)\nM\xFAsica \xB7 yd y MintoDog (CC0)\nLiberation Sans \xB7 Google y Red Hat (SIL OFL 1.1)"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
