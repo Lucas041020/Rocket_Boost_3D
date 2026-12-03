@@ -4,8 +4,8 @@
 
 Rocket Boost: Escape Protocol es un juego de acción, plataformas y supervivencia en 2,5D. Pilota una nave de emergencia con propulsión e inercia, esquiva obstáculos y administra tus suministros para atravesar tres sectores y llegar a la plataforma de evacuación.
 
-- **Descarga en Itch.io** · Enlace pendiente de completar.
-- **Presentación en Canva** · Enlace pendiente de completar.
+- **Descarga en Itch.io** · [Enlace a la página.](https://luckframes.itch.io/rocket-boost-escape-protocol)
+- **Presentación en Canva** · [Enlace a la página.](https://github.com/Lucas041020/Rocket_Boost_3D)
 
 ## Historia
 
