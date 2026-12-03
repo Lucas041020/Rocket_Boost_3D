@@ -6424,7 +6424,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f5d42944ee546834aa6663b965b6b1e2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ObjectPool
-  objectPrefab: {fileID: 1458391615630120, guid: 6d18ca3ac0d2ecd4aa99a8099af486bb, type: 3}
+  objectPrefab: {fileID: 8228178167723064621, guid: 514b6b44fb4a3ad479c9f31f4218f941, type: 3}
   poolSize: 3
 --- !u!1001 &712993453
 PrefabInstance:
@@ -20353,7 +20353,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemySpawner
   spawnGroups:
-  - enemyPool: {fileID: 301606083}
+  - enemyPool: {fileID: 707946407}
     spawnPoint: {fileID: 186363175}
     startX: 20
     enemyCount: 3
@@ -20375,7 +20375,7 @@ MonoBehaviour:
     spawnAttempts: 28
     spawnRetryInterval: 0.25
     saveId: extraction-wave-1
-  - enemyPool: {fileID: 301606083}
+  - enemyPool: {fileID: 707946407}
     spawnPoint: {fileID: 1124295252}
     startX: 20
     enemyCount: 4

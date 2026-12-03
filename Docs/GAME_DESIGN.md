@@ -63,7 +63,7 @@ Aterrizar en la meta de un nivel permite avanzar. Aterrizar al final del nivel 3
 
 ### Enemigos y obstáculos
 
-Reutilizar los modelos de drones, `EnemyData`, `EnemySpawner`, `FlyingEnemy` y `ObjectPool` existentes; completar sus comportamientos, colisiones, daño y reinicio de estado. Las oleadas se activan según el avance del jugador en X. Priorizar una variante funcional antes de añadir variantes visuales o de estadísticas. El ataque puede resolverse con daño por contacto controlado; los proyectiles enemigos no son imprescindibles (propuesta de simplificación).
+Las oleadas se activan según el avance del jugador en X. Los drones de los tres sectores comparten el comportamiento de `GreenDrone` mediante Prefab Variants y reutilizan `EnemyData`, `EnemySpawner`, `FlyingEnemy` y `ObjectPool`. El daño por contacto usa la invulnerabilidad compartida de la nave.
 
 Todos los drones activos de un área de combate persiguen a la nave en XY cuando el centro de su collider está dentro del área, a cualquier distancia. Si la nave sale, cada dron vuelve orientado hacia su punto de aparición y recupera su orientación inicial al llegar. La persecución se reanuda cuando la nave entra al menos 0,25 unidades hacia el interior. Salir o volver a entrar conserva la vida del dron y el progreso de la oleada. Los rangos de detección y persecución del Inspector se aplican a las configuraciones de drones sin área de combate.
 
@@ -85,9 +85,9 @@ Cada nivel dispone de plataforma inicial, tramo de obstáculos, recursos, un che
 
 | Nivel | Ambientación | Dificultad / duración orientativa | Contenido |
 |---|---|---|---|
-| 1 — Research Outpost | Instalación científica abandonada, exterior rocoso | Baja / 3 min | Tutorial de controles, dos obstáculos móviles, suministros, checkpoint, tres drones opcionales y aterrizaje |
-| 2 — Industrial Sector | Complejo industrial, maquinaria y pasillos | Media / 4 min | Obstáculos móviles, giratorios y escalables, zona de suministros, checkpoint, cuatro drones, una puerta y aterrizaje |
-| 3 — Extraction Point | Fortaleza alienígena y plataforma de evacuación | Alta / 5 min | Obstáculos combinados, tres drones y primera puerta, suministros y checkpoint, cuatro drones y segunda puerta, y evacuación |
+| 1 — Research Outpost | Instalación científica abandonada, exterior rocoso | Baja / 3 min | Tutorial de controles, dos obstáculos móviles, suministros, checkpoint, tres Green Drone opcionales y aterrizaje |
+| 2 — Industrial Sector | Complejo industrial, maquinaria y pasillos | Media / 4 min | Obstáculos móviles, giratorios y escalables, zona de suministros, checkpoint, cuatro Blue Drone, una puerta y aterrizaje |
+| 3 — Extraction Point | Fortaleza alienígena y plataforma de evacuación | Alta / 5 min | Obstáculos combinados, tres Red Drone y primera puerta, suministros y checkpoint, cuatro Red Drone y segunda puerta, y evacuación |
 
 Las metas están en X = 145, 158 y 179 respectivamente. Los recorridos discurren en XY dentro de un corredor de unos 16 m de altura, con más espacio libre alrededor de las arenas. Las oleadas arrancan al cruzar su umbral en X y los drones aparecen separados de la geometría. Las puertas obligatorias cubren la altura de paso hasta que se completa su propia oleada. El checkpoint de Extraction Point guarda la primera oleada completada y su puerta abierta, antes de la segunda arena.
 

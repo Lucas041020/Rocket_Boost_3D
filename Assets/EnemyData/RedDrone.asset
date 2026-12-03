@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: RedDrone
   m_EditorClassIdentifier: Assembly-CSharp::EnemyData
   enemyName: RedDrone
-  enemyPrefab: {fileID: 1458391615630120, guid: 6d18ca3ac0d2ecd4aa99a8099af486bb, type: 3}
-  health: 40
-  damage: 30
+  enemyPrefab: {fileID: 8228178167723064621, guid: 514b6b44fb4a3ad479c9f31f4218f941, type: 3}
+  health: 30
+  damage: 15

@@ -4620,7 +4620,7 @@ GameObject:
   - component: {fileID: 301606082}
   - component: {fileID: 301606083}
   m_Layer: 0
-  m_Name: GreenDronePool
+  m_Name: BlueDronePool
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4653,7 +4653,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f5d42944ee546834aa6663b965b6b1e2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ObjectPool
-  objectPrefab: {fileID: 6681925567414851009, guid: b37864e25c30d9e47a187d61fc214a94, type: 3}
+  objectPrefab: {fileID: 4881327763137942643, guid: 034b5815570091342ba253535acf4d22, type: 3}
   poolSize: 3
 --- !u!4 &310838212 stripped
 Transform:

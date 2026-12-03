@@ -3,8 +3,8 @@
 ## Alien Ships Pack
 
 - Publicado por Autarca.
-- Se usa `Assets/Autarca/AlienShipsPack/Prefabs/AlienFighterGreen.prefab`, versión 1.0 del paquete.
-- El modelo y el material originales se referencian desde `Assets/_Game/Prefabs/GreenDrone.prefab`. La variante añade la IA, la vida y la detección de contactos para las oleadas de prueba y de campaña.
+- Los tres drones reutilizan la malla `Meshes/AlienFighter.fbx` de la versión 1.0 del paquete. `Assets/_Game/Prefabs/GreenDrone.prefab` deriva de `AlienFighterGreen.prefab`, utiliza su material verde y aporta la IA, la vida y el collider de contacto.
+- `BlueDrone.prefab` y `RedDrone.prefab` son variantes de `GreenDrone.prefab`. Usan materiales propios en `Assets/_Game/Materials/` con las texturas originales de `AlienFighterWhite.mat` (tinte azul) y `AlienFighter.mat` (tinte rojo), respectivamente. Las variantes comparten la escala, el pivote visual y el collider del dron verde.
 - Fuente y licencia en la [ficha de Alien Ships Pack](https://assetstore.unity.com/packages/3d/vehicles/space/alien-ships-pack-131137) y [EULA estándar de Unity Asset Store](https://unity.com/legal/as-terms).
 
 ## Modelos de clase reutilizados en la campaña
